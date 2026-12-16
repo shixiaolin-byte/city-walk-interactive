@@ -143,7 +143,101 @@
           console.warn('Could not add screen navigation', e);
         }
       }
-      frame.addEventListener('load', installScreenPicker);
+
+      function installSearchExperience() {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.body || doc.getElementById('cw-ios-search')) return;
+          const style = doc.createElement('style');
+          style.id = 'cw-ios-search-style';
+          style.textContent = `
+            #cw-ios-search-backdrop { position:fixed; inset:0; z-index:2147483000; background:rgba(25,31,25,.24); opacity:0; pointer-events:none; transition:opacity .28s ease; backdrop-filter:blur(3px); }
+            #cw-ios-search-backdrop.open { opacity:1; pointer-events:auto; }
+            #cw-ios-search { position:fixed; z-index:2147483001; left:0; right:0; bottom:0; padding:14px 12px max(12px,env(safe-area-inset-bottom)); background:rgba(247,247,242,.97); border-radius:24px 24px 0 0; box-shadow:0 -12px 36px rgba(30,35,28,.18); transform:translateY(105%); transition:transform .38s cubic-bezier(.2,.8,.2,1); color:#20251f; font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+            #cw-ios-search.open { transform:translateY(0); }
+            #cw-ios-search .cw-grabber { width:36px; height:4px; border-radius:9px; background:#c9cbc4; margin:0 auto 12px; }
+            #cw-ios-search .cw-head { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+            #cw-ios-search .cw-field { display:flex; align-items:center; gap:8px; flex:1; min-width:0; background:#e8e9e4; border-radius:13px; padding:0 12px; height:42px; }
+            #cw-ios-search .cw-field span { color:#737970; font-size:17px; }
+            #cw-ios-search .cw-query { border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important; width:100%; min-width:0; color:#20251f!important; font:15px -apple-system,BlinkMacSystemFont,sans-serif!important; padding:0!important; }
+            #cw-ios-search .cw-cancel { border:0; background:transparent; color:#38543a; font-weight:600; padding:7px 2px; }
+            #cw-ios-search .cw-suggestions { display:flex; flex-wrap:wrap; gap:7px; padding:2px 0 13px; }
+            #cw-ios-search .cw-suggestion { border:1px solid #e1e3dc; background:#fff; border-radius:18px; padding:7px 11px; color:#3b4939; font-size:12px; }
+            #cw-ios-search .cw-keyboard { border-radius:15px; background:#d7dbe2; padding:8px 4px 4px; }
+            #cw-ios-search .cw-row { display:flex; justify-content:center; gap:4px; margin-bottom:8px; }
+            #cw-ios-search .cw-key { flex:1; max-width:34px; height:39px; border:0; border-radius:6px; background:#fff; color:#20242a; box-shadow:0 1px 0 #aeb4bd; font:18px -apple-system,sans-serif; padding:0; }
+            #cw-ios-search .cw-key.special { max-width:none; flex:1.45; background:#b8c0cc; font-size:13px; }
+            #cw-ios-search .cw-key.space { max-width:none; flex:5; font-size:12px; }
+            #cw-ios-search .cw-key.go { background:#9dbb96; color:#17351e; font-weight:700; }
+            #city-walk-screen-picker { opacity:.55; transition:opacity .2s ease; }
+            #city-walk-screen-picker:focus-within, #city-walk-screen-picker:hover { opacity:1; }
+          `;
+          doc.head.appendChild(style);
+          const backdrop = doc.createElement('div');
+          backdrop.id = 'cw-ios-search-backdrop';
+          const sheet = doc.createElement('section');
+          sheet.id = 'cw-ios-search';
+          sheet.innerHTML = '<div class="cw-grabber"></div><div class="cw-head"><div class="cw-field"><span>⌕</span><input class="cw-query" type="text" placeholder="搜索地点、咖啡馆或路线" autocomplete="off"></div><button class="cw-cancel" type="button">取消</button></div><div class="cw-suggestions"></div><div class="cw-keyboard"></div>';
+          doc.body.append(backdrop,sheet);
+          const query=sheet.querySelector('.cw-query');
+          const suggestions=sheet.querySelector('.cw-suggestions');
+          const keyboard=sheet.querySelector('.cw-keyboard');
+          let target=null;
+          const show=el=>{
+            target=el;
+            const current=el.value || '';
+            query.value=current;
+            backdrop.classList.add('open'); sheet.classList.add('open');
+            updateSuggestions(current);
+            setTimeout(()=>query.focus(),80);
+          };
+          const close=()=>{
+            backdrop.classList.remove('open'); sheet.classList.remove('open');
+            if(target) target.blur();
+          };
+          const updateSuggestions=value=>{
+            const base=['武康路','安福路','五原路','独立咖啡馆','文艺书店','城市漫步路线'];
+            const found=base.filter(x=>!value || x.toLowerCase().includes(value.toLowerCase()) || value.toLowerCase().includes(x.toLowerCase()));
+            suggestions.innerHTML='';
+            (found.length?found:base).slice(0,6).forEach(label=>{
+              const b=doc.createElement('button'); b.type='button'; b.className='cw-suggestion'; b.textContent=label;
+              b.onclick=()=>{ query.value=label; sync(); close(); };
+              suggestions.appendChild(b);
+            });
+          };
+          const sync=()=>{
+            if(!target) return;
+            target.value=query.value;
+            target.dispatchEvent(new Event('input',{bubbles:true}));
+            target.dispatchEvent(new Event('change',{bubbles:true}));
+            updateSuggestions(query.value);
+          };
+          query.addEventListener('input',sync);
+          sheet.querySelector('.cw-cancel').onclick=close;
+          backdrop.onclick=close;
+          const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
+          rows.forEach((row,index)=>{
+            const line=doc.createElement('div'); line.className='cw-row';
+            if(index===2){ const shift=doc.createElement('button'); shift.className='cw-key special'; shift.textContent='⇧'; shift.onclick=()=>{}; line.appendChild(shift); }
+            [...row].forEach(ch=>{ const k=doc.createElement('button'); k.className='cw-key'; k.type='button'; k.textContent=ch; k.onclick=()=>{query.value+=ch; sync();}; line.appendChild(k); });
+            if(index===2){ const del=doc.createElement('button'); del.className='cw-key special'; del.textContent='⌫'; del.onclick=()=>{query.value=query.value.slice(0,-1);sync();}; line.appendChild(del); }
+            keyboard.appendChild(line);
+          });
+          const bottom=doc.createElement('div'); bottom.className='cw-row';
+          [['123','special',()=>{}],['空格','space',()=>{query.value+=' ';sync();}],['搜索','special go',()=>{sync();close();}]].forEach(([label,cls,fn])=>{const k=doc.createElement('button');k.type='button';k.className='cw-key '+cls;k.textContent=label;k.onclick=fn;bottom.appendChild(k);});
+          keyboard.appendChild(bottom);
+          doc.addEventListener('focusin',event=>{
+            const el=event.target;
+            if(el===query || el.closest?.('#cw-ios-search')) return;
+            if(el.matches?.('input[type="search"], input[type="text"], input:not([type]), textarea, [contenteditable="true"]')) show(el);
+          },true);
+          doc.addEventListener('click',event=>{
+            const el=event.target.closest?.('input[type="search"], input[type="text"], input:not([type]), textarea, [contenteditable="true"]');
+            if(el && !el.closest('#cw-ios-search')) show(el);
+          },true);
+        } catch(e) { console.warn('Search interaction setup failed',e); }
+      }
+      frame.addEventListener('load', () => { installScreenPicker(); installSearchExperience(); });
     })();
   </script>
 </body>
