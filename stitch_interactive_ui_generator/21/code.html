@@ -149,6 +149,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
+
+  <style id="citywalk-smooth-interactions">
+    #photo-popup-modal,#bigmap-modal{opacity:0;transition:opacity .28s cubic-bezier(.2,0,0,1);}
+    #photo-popup-modal.is-open,#bigmap-modal.is-open{opacity:1;}
+    #photo-popup-modal>div{transform:translateY(28px) scale(.985);transition:transform .34s cubic-bezier(.2,0,0,1);}
+    #photo-popup-modal.is-open>div{transform:translateY(0) scale(1);}
+    #bigmap-modal{transform:translateY(22px);transition:opacity .28s cubic-bezier(.2,0,0,1),transform .34s cubic-bezier(.2,0,0,1);}
+    #bigmap-modal.is-open{transform:translateY(0);}
+    #ios-keyboard-08{border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom);transition:transform .36s cubic-bezier(.2,0,0,1)!important;}
+    body.keyboard-open:after{content:"";position:fixed;inset:0;background:rgba(29,27,22,.16);backdrop-filter:blur(2px);z-index:35;pointer-events:none;}
+    body.keyboard-open header{position:relative;z-index:36;}
+    body.keyboard-open #ios-keyboard-08{z-index:60;}
+    #nearby-search-input:focus,#bigmap-search-input:focus{box-shadow:0 0 0 3px rgba(51,78,48,.14);}
+    #nearby-search-results-08{animation:searchResultsIn .2s ease-out;}
+    @keyframes searchResultsIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){#photo-popup-modal,#bigmap-modal,#photo-popup-modal>div,#ios-keyboard-08{transition:none!important}}
+  </style>
+
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -508,6 +526,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const bigmapAddrSub = document.getElementById('bigmap-addr-sub');
     const bigmapPin = document.getElementById('bigmap-active-pin');
 
+    function showSheet(modal) {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-open')));
+    }
+    function hideSheet(modal) {
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
     function selectSpot(idx, openPopup) {
       activeIdx = idx;
       const item = nearbyItems[idx];
@@ -522,7 +551,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       bigmapAddrTitle.textContent = item.addr;
       bigmapAddrSub.textContent = item.title + ' · 高德实景地标';
       bigmapPin.setAttribute('transform', `translate(${item.px}, ${item.py})`);
-      if (openPopup) popupModal.classList.remove('hidden');
+      if (openPopup) showSheet(popupModal);
     }
 
     dots.forEach((dot, idx) => {
@@ -573,21 +602,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       selectSpot(activeIdx, true);
     });
     document.getElementById('spot-preview-card').addEventListener('click', () => selectSpot(activeIdx, true));
-    document.getElementById('btn-close-popup').addEventListener('click', () => popupModal.classList.add('hidden'));
+    document.getElementById('btn-close-popup').addEventListener('click', () => hideSheet(popupModal));
     document.getElementById('btn-popup-collect').addEventListener('click', (e) => {
       e.target.textContent = '已收藏地址';
     });
     document.getElementById('btn-popup-amap').addEventListener('click', () => {
-      popupModal.classList.add('hidden');
-      bigmapModal.classList.remove('hidden');
+      hideSheet(popupModal);
+      showSheet(bigmapModal);
     });
 
     function openBigMap() {
       renderSearchList('');
-      bigmapModal.classList.remove('hidden');
+      showSheet(bigmapModal);
     }
     document.getElementById('btn-open-bigmap').addEventListener('click', openBigMap);
-    document.getElementById('btn-close-bigmap').addEventListener('click', () => bigmapModal.classList.add('hidden'));
+    document.getElementById('btn-close-bigmap').addEventListener('click', () => hideSheet(bigmapModal));
 
     function renderSearchList(q) {
       const list = nearbyItems.filter(i => !q || i.addr.includes(q) || i.title.includes(q));
@@ -627,7 +656,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('btn-bigmap-jump').addEventListener('click', () => {
       nTitle.textContent = bigmapAddrSub.textContent.split(' · ')[0];
       nAddr.textContent = bigmapAddrTitle.textContent;
-      bigmapModal.classList.add('hidden');
+      hideSheet(bigmapModal);
     });
 
     const nChips = document.querySelectorAll('.nearby-chip');
@@ -949,6 +978,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!kb) return;
     kb.classList.remove('translate-y-0');
     kb.classList.add('translate-y-full', 'pointer-events-none');
+    document.body.classList.remove('keyboard-open');
   }
 
   function updateLanguageUI() {
