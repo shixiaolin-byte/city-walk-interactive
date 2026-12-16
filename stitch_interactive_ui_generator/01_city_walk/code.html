@@ -222,6 +222,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
 
+<script>
+  // App entry interactions: connect the cover actions to the next prototype screens.
+  document.addEventListener('click', function (event) {
+    const start = event.target.closest('#btn-start-walk-01');
+    const skip = event.target.closest('#btn-skip-map-01');
+    if (!start && !skip) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.href = start ? '../02/code.html' : '../21/code.html';
+  }, true);
+</script>
+
 <!-- Universal Interactive Layer -->
 <script data-universal-interact="true">
 (function() {
