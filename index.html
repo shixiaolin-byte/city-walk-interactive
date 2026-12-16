@@ -15,103 +15,46 @@
       color: #181816;
       font-family: Arial, "Noto Sans SC", "PingFang SC", sans-serif;
     }
-    .showcase {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      background: #e9e5dc;
-    }
+    .showcase { position: relative; width: 100%; min-height: 100vh; background: #e9e5dc; }
     .phone {
-      position: absolute;
-      left: calc(50% - 328px);
-      top: 50%;
+      position: absolute; left: calc(50% - 328px); top: 50%;
       transform: translateY(-50%);
-      width: min(425px, calc((100vh - 60px) * .476));
-      aspect-ratio: 425 / 894;
-      padding: 10px;
-      border-radius: 55px;
-      background: #171714;
-      box-shadow: 0 24px 58px rgba(48, 42, 31, .16);
-      overflow: hidden;
+      width: min(425px, calc((100vh - 40px) * 425 / 904));
+      aspect-ratio: 425 / 904;
+      padding: 10px; border-radius: 55px; background: #171714;
+      box-shadow: 0 24px 58px rgba(48, 42, 31, .16); overflow: hidden;
     }
-    .phone iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-radius: 44px;
-      background: #302f2a;
+    .screen-window {
+      position: absolute; left: 50%; top: 50%;
+      width: 390px; height: 884px;
+      transform: translate(-50%, -50%) scale(var(--screen-scale, 1));
+      transform-origin: center center;
+      overflow: hidden; border-radius: 44px; background: #302f2a;
     }
+    .screen-window iframe { display: block; width: 390px; height: 884px; border: 0; background: #fff; }
     .project-info {
-      position: absolute;
-      left: calc(50% + 135px);
-      top: 50%;
-      transform: translateY(-50%);
-      width: 310px;
-      color: #171714;
+      position: absolute; left: calc(50% + 135px); top: 50%;
+      transform: translateY(-50%); width: 310px; color: #171714;
     }
-    .project-info h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      line-height: 1.35;
-      font-weight: 600;
-      letter-spacing: .01em;
-    }
-    .subtitle {
-      margin: 0 0 5px;
-      color: #55534e;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .credit {
-      margin: 0;
-      color: #55534e;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .disclaimer {
-      margin: 14px 0 0;
-      max-width: 300px;
-      color: #55534e;
-      font-size: 12px;
-      line-height: 1.55;
-      letter-spacing: .01em;
-    }
+    .project-info h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: .01em; }
+    .subtitle { margin: 0 0 5px; color: #55534e; font-size: 13px; line-height: 1.55; }
+    .credit { margin: 0; color: #55534e; font-size: 13px; line-height: 1.55; }
+    .disclaimer { margin: 14px 0 0; max-width: 300px; color: #55534e; font-size: 12px; line-height: 1.55; letter-spacing: .01em; }
     @media (max-width: 760px) {
       body { overflow: auto; }
-      .showcase {
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 22px;
-        padding: 24px 18px 32px;
-      }
-      .phone {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: min(82vw, 390px, calc((100svh - 250px) * .476));
-        flex: none;
-      }
-      .project-info {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: min(82vw, 390px);
-        flex: none;
-      }
+      .showcase { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px 18px 32px; }
+      .phone { position: relative; left: auto; top: auto; transform: none; width: min(82vw, 425px, calc((100svh - 40px) * 425 / 904)); flex: none; }
+      .project-info { position: relative; left: auto; top: auto; transform: none; width: min(82vw, 390px); flex: none; }
       .project-info h1 { font-size: 20px; }
     }
   </style>
 </head>
 <body>
   <main class="showcase">
-    <section class="phone" aria-label="City Walk 手机互动原型">
-      <iframe title="城市漫游 App 互动原型" src="stitch_interactive_ui_generator/01_city_walk/code.html" allow="fullscreen"></iframe>
+    <section class="phone" id="phone" aria-label="城市漫游手机互动原型">
+      <div class="screen-window" id="screenWindow">
+        <iframe id="appScreen" title="城市漫游 App 互动原型" src="stitch_interactive_ui_generator/01_city_walk/code.html" allow="fullscreen"></iframe>
+      </div>
     </section>
     <aside class="project-info">
       <h1>城市漫游</h1>
@@ -120,5 +63,88 @@
       <p class="disclaimer">学生课程作业。路线、地点与记录均为示例，<br>不会读取你的位置。</p>
     </aside>
   </main>
+  <script src="screens.js"></script>
+  <script>
+    (() => {
+      const frame = document.getElementById('appScreen');
+      const windowBox = document.getElementById('screenWindow');
+      const phone = document.getElementById('phone');
+      const base = new URL('.', location.href);
+      const screenUrl = (folder) => new URL('stitch_interactive_ui_generator/' + folder + '/code.html', base).href;
+
+      function fitPhone() {
+        const scale = Math.min(
+          (phone.clientWidth - 20) / 390,
+          (phone.clientHeight - 20) / 884,
+          1
+        );
+        windowBox.style.setProperty('--screen-scale', String(Math.max(.1, scale)));
+      }
+      new ResizeObserver(fitPhone).observe(phone);
+      window.addEventListener('resize', fitPhone);
+      fitPhone();
+
+      function installScreenPicker() {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.body || !Array.isArray(window.CITY_WALK_SCREENS)) return;
+          doc.getElementById('city-walk-screen-picker')?.remove();
+
+          const currentPath = new URL(frame.src).pathname;
+          const currentIndex = window.CITY_WALK_SCREENS.findIndex(s => currentPath.includes('/' + s.folder + '/'));
+          const active = currentIndex < 0 ? 0 : currentIndex;
+          const style = doc.createElement('style');
+          style.textContent = `
+            #city-walk-screen-picker { position: fixed; z-index: 2147483647; top: 42px; right: 10px; font: 12px/1.4 Arial,sans-serif; }
+            #city-walk-screen-picker button { font: inherit; cursor: pointer; }
+            #cw-picker-toggle { border: 1px solid #d6d9ce; border-radius: 20px; padding: 7px 10px; color: #2f4932; background: rgba(250,249,243,.96); box-shadow: 0 2px 9px #0002; font-weight: 700; }
+            #cw-picker-panel { display:none; position:absolute; top:38px; right:0; width:245px; max-height: min(65vh,520px); overflow:auto; padding:10px; border:1px solid #ddd; border-radius:13px; background:#fbfaf5; color:#263b2b; box-shadow:0 8px 24px #0003; }
+            #cw-picker-panel[data-open="true"] { display:block; }
+            #cw-picker-panel .cw-actions { display:flex; gap:6px; margin-bottom:8px; }
+            #cw-picker-panel .cw-actions button { flex:1; padding:7px 4px; border:0; border-radius:8px; background:#e7eee2; color:#263b2b; }
+            #cw-picker-panel .cw-link { display:block; width:100%; padding:6px 7px; border:0; border-radius:7px; text-align:left; color:#263b2b; background:transparent; }
+            #cw-picker-panel .cw-link[aria-current="page"] { background:#e2eadc; font-weight:700; }
+          `;
+          doc.head.appendChild(style);
+
+          const root = doc.createElement('aside');
+          root.id = 'city-walk-screen-picker';
+          const toggle = doc.createElement('button');
+          toggle.id = 'cw-picker-toggle';
+          toggle.type = 'button';
+          toggle.textContent = '☰ 页面 ' + String(active + 1).padStart(2,'0') + ' / 33';
+          const panel = doc.createElement('div');
+          panel.id = 'cw-picker-panel';
+          panel.setAttribute('aria-label','33个页面导航');
+          const actions = doc.createElement('div');
+          actions.className = 'cw-actions';
+          const prev = doc.createElement('button');
+          prev.textContent = '上一页';
+          prev.disabled = active === 0;
+          prev.onclick = () => { if (active > 0) frame.src = screenUrl(window.CITY_WALK_SCREENS[active - 1].folder); };
+          const next = doc.createElement('button');
+          next.textContent = '下一页';
+          next.disabled = active === 32;
+          next.onclick = () => { if (active < 32) frame.src = screenUrl(window.CITY_WALK_SCREENS[active + 1].folder); };
+          actions.append(prev,next);
+          panel.append(actions);
+          window.CITY_WALK_SCREENS.forEach((screen,index) => {
+            const link = doc.createElement('button');
+            link.className = 'cw-link';
+            link.textContent = screen.number + ' · ' + screen.title;
+            if (index === active) link.setAttribute('aria-current','page');
+            link.onclick = () => { frame.src = screenUrl(screen.folder); };
+            panel.append(link);
+          });
+          toggle.onclick = () => { panel.dataset.open = panel.dataset.open !== 'true' ? 'true' : 'false'; };
+          root.append(toggle,panel);
+          doc.body.appendChild(root);
+        } catch (e) {
+          console.warn('Could not add screen navigation', e);
+        }
+      }
+      frame.addEventListener('load', installScreenPicker);
+    })();
+  </script>
 </body>
 </html>
