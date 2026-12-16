@@ -147,7 +147,7 @@
       function installSearchExperience() {
         try {
           const doc = frame.contentDocument;
-          if (!doc || !doc.body || doc.getElementById('cw-ios-search')) return;
+          if (!doc || !doc.body || doc.getElementById('cw-ios-search') || doc.getElementById('ios-keyboard-08')) return;
           const style = doc.createElement('style');
           style.id = 'cw-ios-search-style';
           style.textContent = `
