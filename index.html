@@ -1,244 +1,31 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e5dc">
-  <title>城市漫游｜上海梧桐区慢走 App 概念原型</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; width: 100%; min-height: 100%; }
-    body {
-      min-height: 100vh;
-      overflow: hidden;
-      background: #e9e5dc;
-      color: #181816;
-      font-family: Arial, "Noto Sans SC", "PingFang SC", sans-serif;
-    }
-    .showcase { position: relative; width: 100%; min-height: 100vh; background: #e9e5dc; }
-    .phone {
-      position: absolute; left: calc(50% - 328px); top: 50%;
-      transform: translateY(-50%);
-      width: min(425px, calc((100vh - 40px) * 425 / 904));
-      aspect-ratio: 425 / 904;
-      padding: 10px; border-radius: 55px; background: #171714;
-      box-shadow: 0 24px 58px rgba(48, 42, 31, .16); overflow: hidden;
-    }
-    .screen-window {
-      position: absolute; left: 50%; top: 50%;
-      width: 390px; height: 884px;
-      transform: translate(-50%, -50%) scale(var(--screen-scale, 1));
-      transform-origin: center center;
-      overflow: hidden; border-radius: 44px; background: #302f2a;
-    }
-    .screen-window iframe { display: block; width: 390px; height: 884px; border: 0; background: #fff; }
-    .project-info {
-      position: absolute; left: calc(50% + 135px); top: 50%;
-      transform: translateY(-50%); width: 310px; color: #171714;
-    }
-    .project-info h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: .01em; }
-    .subtitle { margin: 0 0 5px; color: #55534e; font-size: 13px; line-height: 1.55; }
-    .credit { margin: 0; color: #55534e; font-size: 13px; line-height: 1.55; }
-    .disclaimer { margin: 14px 0 0; max-width: 300px; color: #55534e; font-size: 12px; line-height: 1.55; letter-spacing: .01em; }
-    @media (max-width: 760px) {
-      body { overflow: auto; }
-      .showcase { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px 18px 32px; }
-      .phone { position: relative; left: auto; top: auto; transform: none; width: min(82vw, 425px, calc((100svh - 40px) * 425 / 904)); flex: none; }
-      .project-info { position: relative; left: auto; top: auto; transform: none; width: min(82vw, 390px); flex: none; }
-      .project-info h1 { font-size: 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>城市漫游 City Walk · 概念设计</title>
+<meta name="description" content="上海梧桐区慢走 App 概念原型（Digital Concept Design 2026 · INHA）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="showcase">
-    <section class="phone" id="phone" aria-label="城市漫游手机互动原型">
-      <div class="screen-window" id="screenWindow">
-        <iframe id="appScreen" title="城市漫游 App 互动原型" src="stitch_interactive_ui_generator/01_city_walk/code.html" allow="fullscreen"></iframe>
-      </div>
-    </section>
-    <aside class="project-info">
-      <h1>城市漫游</h1>
-      <p class="subtitle">上海梧桐区慢走 App 概念原型</p>
-      <p class="credit">Digital Concept Design 2026 · INHA</p>
-      <p class="disclaimer">学生课程作业。路线、地点与记录均为示例，<br>不会读取你的位置。</p>
-    </aside>
-  </main>
-  <script src="screens.js"></script>
-  <script>
-    (() => {
-      const frame = document.getElementById('appScreen');
-      const windowBox = document.getElementById('screenWindow');
-      const phone = document.getElementById('phone');
-      const base = new URL('.', location.href);
-      const screenUrl = (folder) => new URL('stitch_interactive_ui_generator/' + folder + '/code.html', base).href;
-
-      function fitPhone() {
-        const scale = Math.min(
-          (phone.clientWidth - 20) / 390,
-          (phone.clientHeight - 20) / 884,
-          1
-        );
-        windowBox.style.setProperty('--screen-scale', String(Math.max(.1, scale)));
-      }
-      new ResizeObserver(fitPhone).observe(phone);
-      window.addEventListener('resize', fitPhone);
-      fitPhone();
-
-      function installScreenPicker() {
-        try {
-          const doc = frame.contentDocument;
-          if (!doc || !doc.body || !Array.isArray(window.CITY_WALK_SCREENS)) return;
-          doc.getElementById('city-walk-screen-picker')?.remove();
-
-          const currentPath = new URL(frame.src).pathname;
-          const currentIndex = window.CITY_WALK_SCREENS.findIndex(s => currentPath.includes('/' + s.folder + '/'));
-          const active = currentIndex < 0 ? 0 : currentIndex;
-          const style = doc.createElement('style');
-          style.textContent = `
-            #city-walk-screen-picker { position: fixed; z-index: 2147483647; top: 42px; right: 10px; font: 12px/1.4 Arial,sans-serif; }
-            #city-walk-screen-picker button { font: inherit; cursor: pointer; }
-            #cw-picker-toggle { border: 1px solid #d6d9ce; border-radius: 20px; padding: 7px 10px; color: #2f4932; background: rgba(250,249,243,.96); box-shadow: 0 2px 9px #0002; font-weight: 700; }
-            #cw-picker-panel { display:none; position:absolute; top:38px; right:0; width:245px; max-height: min(65vh,520px); overflow:auto; padding:10px; border:1px solid #ddd; border-radius:13px; background:#fbfaf5; color:#263b2b; box-shadow:0 8px 24px #0003; }
-            #cw-picker-panel[data-open="true"] { display:block; }
-            #cw-picker-panel .cw-actions { display:flex; gap:6px; margin-bottom:8px; }
-            #cw-picker-panel .cw-actions button { flex:1; padding:7px 4px; border:0; border-radius:8px; background:#e7eee2; color:#263b2b; }
-            #cw-picker-panel .cw-link { display:block; width:100%; padding:6px 7px; border:0; border-radius:7px; text-align:left; color:#263b2b; background:transparent; }
-            #cw-picker-panel .cw-link[aria-current="page"] { background:#e2eadc; font-weight:700; }
-          `;
-          doc.head.appendChild(style);
-
-          const root = doc.createElement('aside');
-          root.id = 'city-walk-screen-picker';
-          const toggle = doc.createElement('button');
-          toggle.id = 'cw-picker-toggle';
-          toggle.type = 'button';
-          toggle.textContent = '☰ 页面 ' + String(active + 1).padStart(2,'0') + ' / 33';
-          const panel = doc.createElement('div');
-          panel.id = 'cw-picker-panel';
-          panel.setAttribute('aria-label','33个页面导航');
-          const actions = doc.createElement('div');
-          actions.className = 'cw-actions';
-          const prev = doc.createElement('button');
-          prev.textContent = '上一页';
-          prev.disabled = active === 0;
-          prev.onclick = () => { if (active > 0) frame.src = screenUrl(window.CITY_WALK_SCREENS[active - 1].folder); };
-          const next = doc.createElement('button');
-          next.textContent = '下一页';
-          next.disabled = active === 32;
-          next.onclick = () => { if (active < 32) frame.src = screenUrl(window.CITY_WALK_SCREENS[active + 1].folder); };
-          actions.append(prev,next);
-          panel.append(actions);
-          window.CITY_WALK_SCREENS.forEach((screen,index) => {
-            const link = doc.createElement('button');
-            link.className = 'cw-link';
-            link.textContent = screen.number + ' · ' + screen.title;
-            if (index === active) link.setAttribute('aria-current','page');
-            link.onclick = () => { frame.src = screenUrl(screen.folder); };
-            panel.append(link);
-          });
-          toggle.onclick = () => { panel.dataset.open = panel.dataset.open !== 'true' ? 'true' : 'false'; };
-          root.append(toggle,panel);
-          doc.body.appendChild(root);
-        } catch (e) {
-          console.warn('Could not add screen navigation', e);
-        }
-      }
-
-      function installSearchExperience() {
-        try {
-          const doc = frame.contentDocument;
-          if (!doc || !doc.body || doc.getElementById('cw-ios-search') || doc.getElementById('ios-keyboard-08')) return;
-          const style = doc.createElement('style');
-          style.id = 'cw-ios-search-style';
-          style.textContent = `
-            #cw-ios-search-backdrop { position:fixed; inset:0; z-index:2147483000; background:rgba(25,31,25,.24); opacity:0; pointer-events:none; transition:opacity .28s ease; backdrop-filter:blur(3px); }
-            #cw-ios-search-backdrop.open { opacity:1; pointer-events:auto; }
-            #cw-ios-search { position:fixed; z-index:2147483001; left:0; right:0; bottom:0; padding:14px 12px max(12px,env(safe-area-inset-bottom)); background:rgba(247,247,242,.97); border-radius:24px 24px 0 0; box-shadow:0 -12px 36px rgba(30,35,28,.18); transform:translateY(105%); transition:transform .38s cubic-bezier(.2,.8,.2,1); color:#20251f; font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-            #cw-ios-search.open { transform:translateY(0); }
-            #cw-ios-search .cw-grabber { width:36px; height:4px; border-radius:9px; background:#c9cbc4; margin:0 auto 12px; }
-            #cw-ios-search .cw-head { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
-            #cw-ios-search .cw-field { display:flex; align-items:center; gap:8px; flex:1; min-width:0; background:#e8e9e4; border-radius:13px; padding:0 12px; height:42px; }
-            #cw-ios-search .cw-field span { color:#737970; font-size:17px; }
-            #cw-ios-search .cw-query { border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important; width:100%; min-width:0; color:#20251f!important; font:15px -apple-system,BlinkMacSystemFont,sans-serif!important; padding:0!important; }
-            #cw-ios-search .cw-cancel { border:0; background:transparent; color:#38543a; font-weight:600; padding:7px 2px; }
-            #cw-ios-search .cw-suggestions { display:flex; flex-wrap:wrap; gap:7px; padding:2px 0 13px; }
-            #cw-ios-search .cw-suggestion { border:1px solid #e1e3dc; background:#fff; border-radius:18px; padding:7px 11px; color:#3b4939; font-size:12px; }
-            #cw-ios-search .cw-keyboard { border-radius:15px; background:#d7dbe2; padding:8px 4px 4px; }
-            #cw-ios-search .cw-row { display:flex; justify-content:center; gap:4px; margin-bottom:8px; }
-            #cw-ios-search .cw-key { flex:1; max-width:34px; height:39px; border:0; border-radius:6px; background:#fff; color:#20242a; box-shadow:0 1px 0 #aeb4bd; font:18px -apple-system,sans-serif; padding:0; }
-            #cw-ios-search .cw-key.special { max-width:none; flex:1.45; background:#b8c0cc; font-size:13px; }
-            #cw-ios-search .cw-key.space { max-width:none; flex:5; font-size:12px; }
-            #cw-ios-search .cw-key.go { background:#9dbb96; color:#17351e; font-weight:700; }
-            #city-walk-screen-picker { opacity:.55; transition:opacity .2s ease; }
-            #city-walk-screen-picker:focus-within, #city-walk-screen-picker:hover { opacity:1; }
-          `;
-          doc.head.appendChild(style);
-          const backdrop = doc.createElement('div');
-          backdrop.id = 'cw-ios-search-backdrop';
-          const sheet = doc.createElement('section');
-          sheet.id = 'cw-ios-search';
-          sheet.innerHTML = '<div class="cw-grabber"></div><div class="cw-head"><div class="cw-field"><span>⌕</span><input class="cw-query" type="text" placeholder="搜索地点、咖啡馆或路线" autocomplete="off"></div><button class="cw-cancel" type="button">取消</button></div><div class="cw-suggestions"></div><div class="cw-keyboard"></div>';
-          doc.body.append(backdrop,sheet);
-          const query=sheet.querySelector('.cw-query');
-          const suggestions=sheet.querySelector('.cw-suggestions');
-          const keyboard=sheet.querySelector('.cw-keyboard');
-          let target=null;
-          const show=el=>{
-            target=el;
-            const current=el.value || '';
-            query.value=current;
-            backdrop.classList.add('open'); sheet.classList.add('open');
-            updateSuggestions(current);
-            setTimeout(()=>query.focus(),80);
-          };
-          const close=()=>{
-            backdrop.classList.remove('open'); sheet.classList.remove('open');
-            if(target) target.blur();
-          };
-          const updateSuggestions=value=>{
-            const base=['武康路','安福路','五原路','独立咖啡馆','文艺书店','城市漫步路线'];
-            const found=base.filter(x=>!value || x.toLowerCase().includes(value.toLowerCase()) || value.toLowerCase().includes(x.toLowerCase()));
-            suggestions.innerHTML='';
-            (found.length?found:base).slice(0,6).forEach(label=>{
-              const b=doc.createElement('button'); b.type='button'; b.className='cw-suggestion'; b.textContent=label;
-              b.onclick=()=>{ query.value=label; sync(); close(); };
-              suggestions.appendChild(b);
-            });
-          };
-          const sync=()=>{
-            if(!target) return;
-            target.value=query.value;
-            target.dispatchEvent(new Event('input',{bubbles:true}));
-            target.dispatchEvent(new Event('change',{bubbles:true}));
-            updateSuggestions(query.value);
-          };
-          query.addEventListener('input',sync);
-          sheet.querySelector('.cw-cancel').onclick=close;
-          backdrop.onclick=close;
-          const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
-          rows.forEach((row,index)=>{
-            const line=doc.createElement('div'); line.className='cw-row';
-            if(index===2){ const shift=doc.createElement('button'); shift.className='cw-key special'; shift.textContent='⇧'; shift.onclick=()=>{}; line.appendChild(shift); }
-            [...row].forEach(ch=>{ const k=doc.createElement('button'); k.className='cw-key'; k.type='button'; k.textContent=ch; k.onclick=()=>{query.value+=ch; sync();}; line.appendChild(k); });
-            if(index===2){ const del=doc.createElement('button'); del.className='cw-key special'; del.textContent='⌫'; del.onclick=()=>{query.value=query.value.slice(0,-1);sync();}; line.appendChild(del); }
-            keyboard.appendChild(line);
-          });
-          const bottom=doc.createElement('div'); bottom.className='cw-row';
-          [['123','special',()=>{}],['空格','space',()=>{query.value+=' ';sync();}],['搜索','special go',()=>{sync();close();}]].forEach(([label,cls,fn])=>{const k=doc.createElement('button');k.type='button';k.className='cw-key '+cls;k.textContent=label;k.onclick=fn;bottom.appendChild(k);});
-          keyboard.appendChild(bottom);
-          doc.addEventListener('focusin',event=>{
-            const el=event.target;
-            if(el===query || el.closest?.('#cw-ios-search')) return;
-            if(el.matches?.('input[type="search"], input[type="text"], input:not([type]), textarea, [contenteditable="true"]')) show(el);
-          },true);
-          doc.addEventListener('click',event=>{
-            const el=event.target.closest?.('input[type="search"], input[type="text"], input:not([type]), textarea, [contenteditable="true"]');
-            if(el && !el.closest('#cw-ios-search')) show(el);
-          },true);
-        } catch(e) { console.warn('Search interaction setup failed',e); }
-      }
-      frame.addEventListener('load', () => { installScreenPicker(); installSearchExperience(); });
-    })();
-  </script>
+<main class="stage">
+  <div class="device" id="device">
+    <div class="viewport" id="viewport"></div>
+    <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+    <div class="layer" id="layer" hidden><button class="dim" data-do="close" aria-label="关闭" tabindex="-1"></button><div class="dialog" id="dialog" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <aside class="credit">
+    <strong>城市漫游</strong>
+    <span>上海梧桐区慢走 App 概念原型</span>
+    <span>Digital Concept Design 2026 · INHA</span>
+    <small>学生课程作业。路线、地点与记录均为示例，不会读取你的位置。</small>
+  </aside>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
