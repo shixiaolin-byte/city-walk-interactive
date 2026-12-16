@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="City walk">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="hsl(87,35%,84%)"/><stop offset="1" stop-color="hsl(115,42%,66%)"/></linearGradient></defs>
+<rect width="900" height="1200" fill="url(#bg)"/>
+<path d="M0 820 Q170 720 320 825 T640 790 T900 820 V1200 H0Z" fill="#8fa98a" opacity=".55"/>
+<g fill="#f1e9d7" opacity=".9"><path d="M70 420h220v380H70z"/><path d="M315 330h250v470H315z"/><path d="M590 465h235v335H590z"/></g>
+<g fill="#78927a" opacity=".8"><path d="M100 500h54v78h-54zM210 500h48v78h-48zM360 420h62v82h-62zM465 420h60v82h-60zM630 530h52v70h-52zM735 530h52v70h-52z"/></g>
+<path d="M0 880 Q200 835 420 900 T900 870" fill="none" stroke="#f8f2e7" stroke-width="110" opacity=".88"/>
+<path d="M0 880 Q200 835 420 900 T900 870" fill="none" stroke="#d5a77e" stroke-width="7" stroke-dasharray="18 20" opacity=".85"/>
+<circle cx="450" cy="875" r="24" fill="#d07b51" stroke="#fff" stroke-width="9"/>
+<text x="450" y="1090" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" fill="#334e30" opacity=".85">City walk</text>
+</svg>

@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>附近探索地图·筛选选中 — City Walk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-mist': '#B0CFA8',
+        'terracotta-glow': '#D07B51',
+        'light-primary': '#334E30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6646',
+        'light-on-primary-container': '#C2E2BA',
+        'light-secondary': '#924B24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFA274',
+        'light-on-secondary-container': '#783611',
+        'light-tertiary': '#643B4A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7F5262',
+        'light-on-tertiary-container': '#FFCCDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EF',
+        'light-on-background': '#1D1B16',
+        'light-surface': '#FFF9EF',
+        'light-surface-dim': '#DFD9D1',
+        'light-surface-bright': '#FFF9EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F3EDE4',
+        'light-surface-container-high': '#EDE7DE',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1B16',
+        'light-surface-variant': '#DFE4D9',
+        'light-on-surface-variant': '#434840',
+        'light-outline': '#737970',
+        'light-outline-variant': '#C3C8BE',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#B0CFA8',
+        'dark-primary': '#B0CFA8',
+        'dark-on-primary': '#1C361B',
+        'dark-primary-container': '#4A6646',
+        'dark-on-primary-container': '#C2E2BA',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#75340F',
+        'dark-on-secondary-container': '#FB9E71',
+        'dark-tertiary': '#F0B7CA',
+        'dark-on-tertiary': '#4A2433',
+        'dark-tertiary-container': '#7F5262',
+        'dark-on-tertiary-container': '#FFCCDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E7E2D9',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3B3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1D1B16',
+        'dark-surface-container': '#211F1A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#37352F',
+        'dark-on-surface': '#E7E2D9',
+        'dark-surface-variant': '#434840',
+        'dark-on-surface-variant': '#C3C8BE',
+        'dark-outline': '#8D9289',
+        'dark-outline-variant': '#434840',
+        'dark-inverse-surface': '#E7E2D9',
+        'dark-inverse-on-surface': '#32302A',
+        'dark-inverse-primary': '#496545',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div id="map-canvas-area-23" class="absolute inset-0 z-0 bg-light-surface-container cursor-pointer overflow-hidden">
+      <img id="bg-2d-23" src="https://lh3.googleusercontent.com/aida/ALJJyrBRnPgSoc-7X32hoDqpGYUi8ngVNdumETKcxSUwtGO24Cci4oKYXExa2CIamA18OmA1S-nVIqzgvO6fvzfG-oOqEN5fyhMyP_btZaVon-8t9ZJ_smY-NwA-q4XxL1RZySZsZa_XOYGSHmgTLOraka7p57NAqlaFNZ53AQVxiCfyiHr3CnRB7fbCu1kR1GEGaRjEQFBIwNy5ObZqGL5vu8P4uZwSqnqQrNjOuUJSwTbV6pcoR1YbT-_LXQ" alt="武康路与安福路高德二维地图" class="absolute inset-0 w-full h-full object-cover scale-105 transition-opacity duration-300">
+      <img id="bg-sat-23" src="https://lh3.googleusercontent.com/aida/ALJJyrCn8qdx7eESidg1AfrxKSk3a2mDfgJL_jfFJReEofeZlw2u76LOD8BY0by3UQCP1v5Da0127yCCH6qhfGJoPsEPgzZ1j4_xXe-o5CCtpXQMlJ1JuvMizIDGYVOObiqrFJ271T7r1ENFxhPN7F0Q4aVPCsMk7zXHfj3EOQshwUTBufwD7e9pQ6xOQBHR1Ufk08meZgU-BCMy5UdNuqTodpMlfrG3qVwjTSTiSxTPq0IHYH-AnpTZYwV6llb4mTU50c4" alt="武康路与安福路高德卫星实景地图" class="absolute inset-0 w-full h-full object-cover scale-105 opacity-0 transition-opacity duration-300">
+      <div class="absolute inset-0 bg-light-surface/5 pointer-events-none"></div>
+      <svg viewBox="0 0 390 884" class="relative z-10 w-full h-full object-cover" aria-label="附近探索地图">
+        <!-- Street-Following Dashed Walking Route -->
+        <g stroke="#334E30" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" fill="none">
+          <path d="M195,385 L174,326 L148,295"></path>
+          <path d="M174,326 L235,306 L275,295"></path>
+        </g>
+        <g font-size="10" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif" stroke="#FFFDF7" stroke-width="3" paint-order="stroke">
+          <text x="26" y="255" fill="#334E30">襄阳公园</text>
+          <text x="310" y="455" fill="#334E30">常熟路绿地</text>
+          <text x="135" y="254" font-size="9">安福里弄</text>
+          <text x="132" y="438" font-size="9">武康新村</text>
+          <text x="48" y="168" transform="rotate(-5 48 168)">复兴中路</text>
+          <text x="155" y="338">武康路</text>
+          <text x="275" y="512">五原路</text>
+          <text x="86" y="425" transform="rotate(-86 86 425)">襄阳南路</text>
+        </g>
+        <g transform="translate(195, 385)">
+          <circle r="18" fill="#334E30" opacity="0.16"></circle>
+          <circle r="7" fill="#334E30" stroke="#FFF9EF" stroke-width="2.5"></circle>
+        </g>
+        <g class="pin-23 cursor-pointer" data-idx="0" transform="translate(148, 295)">
+          <circle r="24" fill="#924B24" opacity="0.22"></circle>
+          <circle r="14" fill="#924B24" opacity="0.35"></circle>
+          <circle r="7.5" fill="#924B24" stroke="#FFF9EF" stroke-width="2.5"></circle>
+          <g transform="translate(0, 26)">
+            <rect x="-46" y="-9" width="92" height="18" rx="9" fill="#FFF9EF" opacity="0.95"></rect>
+            <text x="0" y="3" text-anchor="middle" font-size="10" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif">武康树荫咖啡</text>
+          </g>
+        </g>
+        <g class="pin-23 cursor-pointer" data-idx="1" transform="translate(275, 295)">
+          <circle r="16" fill="#8BA089" opacity="0.24"></circle>
+          <circle r="6.5" fill="#334E30" stroke="#FFF9EF" stroke-width="2"></circle>
+          <g transform="translate(0, 24)">
+            <rect x="-46" y="-9" width="92" height="18" rx="9" fill="#FFF9EF" opacity="0.95"></rect>
+            <text x="0" y="3" text-anchor="middle" font-size="10" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif">五原转角书店</text>
+          </g>
+        </g>
+      </svg>
+
+      <div class="absolute right-3 bottom-48 z-20 flex flex-col gap-1.5">
+        <button id="btn-layer-23" type="button" aria-pressed="false" aria-label="切换卫星实景地图" class="w-9 h-9 rounded-full bg-light-surface-container-lowest/95 text-light-primary border border-light-outline-variant/60 shadow-md flex items-center justify-center transition-colors duration-200">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        </button>
+      </div>
+      <div class="absolute left-3 bottom-48 z-20 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/50 shadow-sm flex items-center gap-1.5 pointer-events-none">
+        <span class="w-6 h-0.5 bg-light-primary inline-block"></span>
+        <span id="scale-label-23" class="font-mono text-[10px] font-bold text-light-on-surface">100m · 2D地图</span>
+      </div>
+    </div>
+
+    <header class="relative z-10 bg-sage-mist/95 px-page-margin pt-3 pb-gutter-md rounded-b-xl shadow-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between text-light-on-surface" aria-hidden="true">
+      <span class="font-mono text-mono-sm font-bold tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">附近探索地图</h1>
+        <button id="btn-bigmap-23" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">search</span>
+          <span data-design-text-token="label-sm">搜任意地址</span>
+        </button>
+      </div>
+
+      <nav aria-label="附近点位筛选" class="flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" aria-pressed="false" class="chip-23 shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">
+          <span data-design-text-token="label-sm">全部</span>
+        </button>
+        <button type="button" aria-pressed="false" class="chip-23 shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">
+          <span data-design-text-token="label-sm">小众</span>
+        </button>
+        <button type="button" aria-pressed="true" class="chip-23 shrink-0 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">
+          <span data-design-text-token="label-sm">文艺</span>
+        </button>
+        <button type="button" aria-pressed="false" class="chip-23 shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">
+          <span data-design-text-token="label-sm">文化</span>
+        </button>
+        <button type="button" aria-pressed="false" class="chip-23 shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm">
+          <span data-design-text-token="label-sm">咖啡</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="relative z-10 flex flex-col gap-gutter-sm">
+      <div class="px-page-margin">
+        <article id="card-23" class="rounded-xl bg-light-surface-container-lowest p-gutter-sm shadow-lg border border-light-outline-variant/40 flex items-center gap-gutter-sm cursor-pointer">
+          <img id="img-23" src="https://lh3.googleusercontent.com/aida/ALJJyrCzH5R4bIeFfoOwxRDWvzmUa8rM9Rc-gmZ9WFC_xzwMBdZHZctDncpQP4L3Tmf3LRDCJhL1pOCY_MbFl8O8ma_jtPM48wUQwHKaN7S4_vWA96wWGTxUXwWUtqsyR0Fz_WZTe65RyNTpcq9Lr1_uPo0VLpPrAAdiplBBMD2BEbu2-wuNgdVjX5Zfp9Z6ZJeQTk1hy0I5coO96q_hQBsjjOp5LCy0vfTKs6I6Crl_CTwnbMdayce5S4WAso0" alt="武康路树荫手冲咖啡座" class="w-16 h-16 rounded-md object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <span id="tag-23" class="font-body text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">咖啡 · 240m</span>
+            <h2 id="title-23" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">武康路树荫手冲咖啡座</h2>
+            <p id="addr-23" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">上海市徐汇区武康路210号</p>
+          </div>
+          <button id="btn-go-23" type="button" class="shrink-0 px-3.5 py-2 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-sm">
+            <span data-design-text-token="label-sm">看实景</span>
+          </button>
+        </article>
+      </div>
+
+      <nav aria-label="主导航" class="bg-light-surface-container-lowest border-t border-light-outline-variant/40 px-gutter-lg py-2.5 grid grid-cols-3 items-center">
+        <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">首页</span>
+        </button>
+        <button type="button" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">探索</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">我的</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Photo Popup Modal -->
+    <div id="popup-23" class="hidden fixed inset-0 z-40 bg-light-inverse-surface/40 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-[340px] rounded-xl bg-light-surface-container-lowest p-gutter-md shadow-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm">高德实景地标</span>
+          <button id="close-popup-23" type="button" class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+        <img id="pimg-23" src="https://lh3.googleusercontent.com/aida/ALJJyrCDrVJdVyeDFTAgZsR_q86qc74uUnM9Do7TU1LuKtEyq-hxO_zYQyfLXh5JCbm6R6-Tk6LZ2GCnwlhVMIk4QTaS_nNB2L7BTnE5-OFJ2SaBYNSXJAMmWQ1KFisc030CIKQd-p_J6llSiar5MWHZVFpgLV5xTf8nocXOrECpyCmcOUrr6xI4zRceMAkfOkey-F2CaxC4bxiHX1rsRrOqe68pR0BLNm8WpwXaLbDfpUzxNASFtppAyCQfgJ9YuAwB_U8" alt="街道3D实景图" class="w-full h-44 object-cover rounded-lg">
+        <h3 id="ptitle-23" class="font-headline text-headline-lg text-light-on-surface">武康路树荫手冲咖啡座</h3>
+        <p id="paddr-23" class="font-body text-body-sm text-light-secondary">上海市徐汇区武康路210号</p>
+        <button id="btn-jump-23" type="button" class="w-full py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-sm">收藏并切换为此地标</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const spots23 = [
+      { tag: '咖啡 · 240m', title: '武康路树荫手冲咖啡座', addr: '上海市徐汇区武康路210号', img: '../../images/coffee_cup_photo.svg', streetImg: '../../images/shanghai_nearby_3d_map.svg' },
+      { tag: '文艺 · 180m', title: '五原路转角旧书店', addr: '上海市徐汇区五原路76号', img: '../../images/bookstore_corner_photo.svg', streetImg: '../../images/shanghai_next_3d_map.svg' }
+    ];
+    let cur23 = 0;
+    const p23 = document.getElementById('popup-23');
+    function show23(i, open) {
+      cur23 = i;
+      const s = spots23[i];
+      document.getElementById('tag-23').textContent = s.tag;
+      document.getElementById('title-23').textContent = s.title;
+      document.getElementById('addr-23').textContent = s.addr;
+      document.getElementById('img-23').src = s.img;
+      document.getElementById('pimg-23').src = s.streetImg || s.img;
+      document.getElementById('ptitle-23').textContent = s.title;
+      document.getElementById('paddr-23').textContent = s.addr;
+      if (open) p23.classList.remove('hidden');
+    }
+    document.querySelectorAll('.pin-23').forEach((el, i) => el.addEventListener('click', (e) => { e.stopPropagation(); show23(i, true); }));
+    document.getElementById('card-23').addEventListener('click', () => show23(cur23, true));
+    document.getElementById('btn-go-23').addEventListener('click', (e) => { e.stopPropagation(); show23(cur23, true); });
+    document.getElementById('close-popup-23').addEventListener('click', () => p23.classList.add('hidden'));
+    document.getElementById('btn-jump-23').addEventListener('click', (e) => { e.target.textContent = '已切换并收藏'; setTimeout(() => p23.classList.add('hidden'), 400); });
+    document.getElementById('btn-bigmap-23').addEventListener('click', () => show23((cur23 + 1) % spots23.length, true));
+    document.querySelectorAll('.chip-23').forEach(c => c.addEventListener('click', () => {
+      document.querySelectorAll('.chip-23').forEach(x => { x.setAttribute('aria-pressed','false'); x.classList.remove('bg-light-primary','text-light-on-primary'); x.classList.add('bg-light-surface-container-lowest','text-light-on-surface'); });
+      c.setAttribute('aria-pressed','true'); c.classList.add('bg-light-primary','text-light-on-primary'); c.classList.remove('bg-light-surface-container-lowest','text-light-on-surface');
+    }));
+    let isSat23 = false;
+    const btnLayer23 = document.getElementById('btn-layer-23');
+    if (btnLayer23) btnLayer23.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isSat23 = !isSat23;
+      btnLayer23.setAttribute('aria-pressed', String(isSat23));
+      document.getElementById('bg-sat-23').classList.toggle('opacity-0', !isSat23);
+      document.getElementById('bg-2d-23').classList.toggle('opacity-0', isSat23);
+      document.getElementById('scale-label-23').textContent = isSat23 ? '100m · 卫星地图' : '100m · 2D地图';
+      btnLayer23.classList.toggle('bg-light-primary', isSat23);
+      btnLayer23.classList.toggle('text-light-on-primary', isSat23);
+      btnLayer23.classList.toggle('bg-light-surface-container-lowest/95', !isSat23);
+      btnLayer23.classList.toggle('text-light-primary', !isSat23);
+    });
+  </script>
+
+
+  <script src="../../screens.js"></script>
+  <script src="../../screen-nav.js"></script>
+</body></html>

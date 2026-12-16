@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>松弛漫游模式 — Relaxed Wandering Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-mist': '#B0CFA8',
+        'terracotta-glow': '#D07B51',
+        'light-primary': '#334E30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6646',
+        'light-on-primary-container': '#C2E2BA',
+        'light-secondary': '#924B24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFA274',
+        'light-on-secondary-container': '#783611',
+        'light-tertiary': '#643B4A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7F5262',
+        'light-on-tertiary-container': '#FFCCDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EF',
+        'light-on-background': '#1D1B16',
+        'light-surface': '#FFF9EF',
+        'light-surface-dim': '#DFD9D1',
+        'light-surface-bright': '#FFF9EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F3EDE4',
+        'light-surface-container-high': '#EDE7DE',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1B16',
+        'light-surface-variant': '#DFE4D9',
+        'light-on-surface-variant': '#434840',
+        'light-outline': '#737970',
+        'light-outline-variant': '#C3C8BE',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#B0CFA8',
+        'dark-primary': '#B0CFA8',
+        'dark-on-primary': '#1C361B',
+        'dark-primary-container': '#4A6646',
+        'dark-on-primary-container': '#C2E2BA',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#75340F',
+        'dark-on-secondary-container': '#FB9E71',
+        'dark-tertiary': '#F0B7CA',
+        'dark-on-tertiary': '#4A2433',
+        'dark-tertiary-container': '#7F5262',
+        'dark-on-tertiary-container': '#FFCCDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E7E2D9',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3B3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1D1B16',
+        'dark-surface-container': '#211F1A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#37352F',
+        'dark-on-surface': '#E7E2D9',
+        'dark-surface-variant': '#434840',
+        'dark-on-surface-variant': '#C3C8BE',
+        'dark-outline': '#8D9289',
+        'dark-outline-variant': '#434840',
+        'dark-inverse-surface': '#E7E2D9',
+        'dark-inverse-on-surface': '#32302A',
+        'dark-inverse-primary': '#496545',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes sage-ripple {
+      0%, 100% { transform: scale(1); opacity: 0.34; }
+      50% { transform: scale(1.18); opacity: 0.14; }
+    }
+    .ripple-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sage-ripple 3.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Screen 2D / Satellite Neighborhood Map -->
+    <div class="absolute inset-0 z-0 bg-light-surface-container overflow-hidden">
+      <img id="bg-2d-10" src="https://lh3.googleusercontent.com/aida/ALJJyrBRnPgSoc-7X32hoDqpGYUi8ngVNdumETKcxSUwtGO24Cci4oKYXExa2CIamA18OmA1S-nVIqzgvO6fvzfG-oOqEN5fyhMyP_btZaVon-8t9ZJ_smY-NwA-q4XxL1RZySZsZa_XOYGSHmgTLOraka7p57NAqlaFNZ53AQVxiCfyiHr3CnRB7fbCu1kR1GEGaRjEQFBIwNy5ObZqGL5vu8P4uZwSqnqQrNjOuUJSwTbV6pcoR1YbT-_LXQ" alt="徐汇梧桐风貌区高德二维地图" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 transition-transform">
+      <img id="bg-sat-10" src="https://lh3.googleusercontent.com/aida/ALJJyrDEUgjrd0Rsoo2lN1iDaSPhmhsV8YEx3IvdgV0oC5XwouuNtLBhol9-vFGtXbBBR-16cW2OTORo9uF3Uw9lIiIbN6EiVUgQR9qqgOeQCsnsXSJTveqJNzO0oMcZXm9JTquClF0vZprkxBFJKum-INFM6GxxvszufHgZQOqjN9lIWmqrm2OtVcgh3hmQQOj-BcscTrAUxwc4QnVHRnhV3_brYRKw5V8KcYcH_xN7yilZsu3GIN19dVUc25_z_GGbdnrhTQ" alt="徐汇梧桐风貌区高德卫星实景地图" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 transition-transform">
+      <div class="absolute inset-0 bg-light-surface/5 pointer-events-none"></div>
+      <svg viewBox="0 0 390 884" class="relative z-10 w-full h-full object-cover" aria-label="松弛漫游街区地图">
+        <defs>
+          <radialGradient id="sage-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8BA089" stop-opacity="0.58"></stop>
+            <stop offset="60%" stop-color="#8BA089" stop-opacity="0.25"></stop>
+            <stop offset="100%" stop-color="#8BA089" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+
+        <!-- Real Shanghai Street & Residential Labels -->
+        <g font-size="10" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif" stroke="#FFFDF7" stroke-width="3" paint-order="stroke">
+          <text x="16" y="242" fill="#334E30">襄阳公园</text>
+          <text x="302" y="438" fill="#334E30">常熟路绿地</text>
+          <text x="128" y="212" font-size="9">五原里弄</text>
+          <text x="126" y="408" font-size="9">永康新村</text>
+          <text x="270" y="555" font-size="9">建业里居民楼</text>
+          <text x="48" y="160">复兴中路</text>
+          <text x="150" y="328">五原路</text>
+          <text x="155" y="490">永康路</text>
+        </g>
+
+        <!-- Street-Following Dotted Route (Turns along intersections) -->
+        <path d="M 102 232 L 122 292 L 174 326 L 146 364 L 134 396 L 195 385 L 212 434 L 268 452 L 276 426 L 302 368 L 272 282" fill="none" stroke="#4A6646" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"></path>
+
+        <!-- 4 Glowing Translucent Sage-Green Concentric Ripple Zones -->
+        <g id="map-zones">
+          <!-- Zone 0: 社区手冲咖啡窗口 -->
+          <g class="map-zone cursor-pointer" data-index="0" transform="translate(102, 232)">
+            <circle class="zone-aura hidden ripple-ring" r="42" fill="url(#sage-glow)"></circle>
+            <circle class="zone-outer" r="24" fill="#8BA089" opacity="0.24"></circle>
+            <circle class="zone-mid" r="14" fill="#8BA089" opacity="0.4"></circle>
+            <circle class="zone-core" r="6.5" fill="#334E30" stroke="#FFF9EF" stroke-width="2.5"></circle>
+            <g transform="translate(0, 30)">
+              <rect x="-50" y="-11" width="100" height="22" rx="11" fill="#FFF9EF" opacity="0.95"></rect>
+              <text x="0" y="3.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif">手冲咖啡窗口</text>
+            </g>
+          </g>
+
+          <!-- Zone 1: 转角独立书店 (Active Initially) -->
+          <g class="map-zone cursor-pointer" data-index="1" transform="translate(134, 396)">
+            <circle class="zone-aura ripple-ring" r="42" fill="url(#sage-glow)"></circle>
+            <circle class="zone-outer" r="28" fill="#8BA089" opacity="0.28"></circle>
+            <circle class="zone-mid" r="16" fill="#8BA089" opacity="0.48"></circle>
+            <circle class="zone-core" r="7.5" fill="#334E30" stroke="#FFF9EF" stroke-width="2.5"></circle>
+            <g transform="translate(0, 32)">
+              <rect x="-50" y="-11" width="100" height="22" rx="11" fill="#FFF9EF" stroke="#8BA089" stroke-width="1"></rect>
+              <text x="0" y="3.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif">转角独立书店</text>
+            </g>
+          </g>
+
+          <!-- Zone 2: 阳光口袋公园 -->
+          <g class="map-zone cursor-pointer" data-index="2" transform="translate(276, 426)">
+            <circle class="zone-aura hidden ripple-ring" r="42" fill="url(#sage-glow)"></circle>
+            <circle class="zone-outer" r="24" fill="#8BA089" opacity="0.24"></circle>
+            <circle class="zone-mid" r="14" fill="#8BA089" opacity="0.4"></circle>
+            <circle class="zone-core" r="6.5" fill="#334E30" stroke="#FFF9EF" stroke-width="2.5"></circle>
+            <g transform="translate(0, 30)">
+              <rect x="-50" y="-11" width="100" height="22" rx="11" fill="#FFF9EF" opacity="0.95"></rect>
+              <text x="0" y="3.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif">阳光口袋公园</text>
+            </g>
+          </g>
+
+          <!-- Zone 3: 老厂房文创园 -->
+          <g class="map-zone cursor-pointer" data-index="3" transform="translate(272, 282)">
+            <circle class="zone-aura hidden ripple-ring" r="42" fill="url(#sage-glow)"></circle>
+            <circle class="zone-outer" r="24" fill="#8BA089" opacity="0.24"></circle>
+            <circle class="zone-mid" r="14" fill="#8BA089" opacity="0.4"></circle>
+            <circle class="zone-core" r="6.5" fill="#334E30" stroke="#FFF9EF" stroke-width="2.5"></circle>
+            <g transform="translate(0, 30)">
+              <rect x="-50" y="-11" width="100" height="22" rx="11" fill="#FFF9EF" opacity="0.95"></rect>
+              <text x="0" y="3.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1D1B16" font-family="PT Sans, sans-serif">老厂房文创园</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- Pulsing Radar + Walking Traveler Animation (沿真实街区线路转折行走) -->
+        <g transform="translate(134, 396)">
+          <circle r="18" fill="none" stroke="#924B24" stroke-width="2" opacity="0.5">
+            <animate attributeName="r" from="10" to="34" dur="2.2s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.7" to="0" dur="2.2s" repeatCount="indefinite"></animate>
+          </circle>
+          <circle r="12" fill="#FFFDF7" stroke="#924B24" stroke-width="2"></circle>
+          <text x="0" y="4" text-anchor="middle" font-size="13" class="walker-map-btn cursor-pointer">🚶</text>
+          <animateTransform attributeName="transform" type="translate" values="102,232; 122,292; 174,326; 146,364; 134,396; 195,385; 212,434; 268,452; 276,426; 302,368; 272,282; 302,368; 276,426; 268,452; 212,434; 195,385; 134,396; 146,364; 174,326; 122,292; 102,232" dur="22s" repeatCount="indefinite"></animateTransform>
+        </g>
+
+        <!-- Numbered Route Sequence Badges (1-4) -->
+        <g font-family="Spline Sans Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">
+          <g transform="translate(102, 214)">
+            <circle r="9" fill="#924B24" stroke="#FFFDF7" stroke-width="1.5"></circle>
+            <text y="3.5" fill="#FFFDF7">1</text>
+          </g>
+          <g transform="translate(134, 374)">
+            <circle r="9" fill="#334E30" stroke="#FFFDF7" stroke-width="1.5"></circle>
+            <text y="3.5" fill="#FFFDF7">2</text>
+          </g>
+          <g transform="translate(276, 408)">
+            <circle r="9" fill="#334E30" stroke="#FFFDF7" stroke-width="1.5"></circle>
+            <text y="3.5" fill="#FFFDF7">3</text>
+          </g>
+          <g transform="translate(272, 264)">
+            <circle r="9" fill="#334E30" stroke="#FFFDF7" stroke-width="1.5"></circle>
+            <text y="3.5" fill="#FFFDF7">4</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Floating +/- Map Zoom & Layer Controls -->
+      <div class="absolute right-3 bottom-48 z-20 flex flex-col gap-1.5">
+        <button id="btn-zoom-in-10" type="button" aria-label="放大地图" class="w-9 h-9 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant/60 shadow-md flex items-center justify-center font-bold text-title-md">+</button>
+        <button id="btn-zoom-out-10" type="button" aria-label="缩小地图" class="w-9 h-9 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant/60 shadow-md flex items-center justify-center font-bold text-title-md">−</button>
+        <button id="btn-layer-10" type="button" aria-pressed="false" aria-label="切换卫星实景地图" class="w-9 h-9 rounded-full bg-light-surface-container-lowest/95 text-light-primary border border-light-outline-variant/60 shadow-md flex items-center justify-center transition-colors duration-200">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        </button>
+      </div>
+      <div class="absolute left-3 bottom-48 z-20 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/50 shadow-sm flex items-center gap-1.5 pointer-events-none">
+        <span class="w-6 h-0.5 bg-light-primary inline-block"></span>
+        <span id="scale-label-10" class="font-mono text-[10px] font-bold text-light-on-surface">100m · 2D地图</span>
+      </div>
+    </div>
+
+    <!-- Top Header: Status Bar + Centered Title + Subtitle + Floating Circular Compass Button -->
+    <header class="relative z-10 px-page-margin pt-3 pb-gutter-md flex flex-col gap-gutter-sm bg-gradient-to-b from-light-surface/95 via-light-surface/75 to-transparent">
+      <div class="flex items-center justify-between text-light-on-surface" aria-hidden="true">
+      <span class="font-mono text-mono-sm font-bold tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+      <div class="grid grid-cols-12 items-center">
+        <div class="col-span-2">
+          <button id="btn-back-10" type="button" aria-label="返回" class="w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/50 flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </button>
+        </div>
+        <div class="col-span-8 text-center flex flex-col items-center">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">松弛漫游模式</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">上海市徐汇区五原路—永康路</p>
+        </div>
+        <div class="col-span-2 flex justify-end">
+          <button id="btn-compass" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="打开高德大地图与搜索" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/50 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">search</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom Floating Card & Action Bar -->
+    <main class="relative z-10 px-page-margin pb-gutter-lg flex flex-col gap-gutter-sm">
+
+      <!-- Bottom Floating White Rounded Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-md shadow-lg border border-light-outline-variant/30 flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">下一个灵感角落：</span>
+          <h2 id="corner-title" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">转角独立书店</h2>
+          <p id="corner-subtitle" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">徐汇区五原路76号 · 约180m</p>
+        </div>
+
+        <button id="btn-listen-story" type="button" aria-pressed="false" class="shrink-0 w-14 h-14 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/40 flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span id="audio-icon" class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">headphones</span>
+          <span id="audio-label" class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">听故事</span>
+        </button>
+      </article>
+
+      <!-- Bottom Action Bar Below the Card -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button id="btn-skip" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center py-2.5 px-gutter-md rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant/70 font-body text-label-lg tracking-wide transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low active:scale-[0.98]">
+          <span data-design-text-token="label-lg">随心跳过</span>
+        </button>
+
+        <button id="btn-collect" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-md rounded-full bg-light-secondary text-light-on-secondary font-body text-label-lg tracking-wide transition-colors duration-state-change ease-state-change hover:bg-light-on-secondary-container active:scale-[0.98]">
+          <span id="collect-label" data-design-text-token="label-lg">收藏角落</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Story & Photo Drawer Modal -->
+    <div id="story-modal-10" class="hidden fixed inset-0 z-40 bg-light-inverse-surface/40 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-[340px] rounded-xl bg-light-surface-container-lowest p-gutter-md shadow-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm">高德地标 · 语音故事</span>
+          <button id="close-story-10" type="button" class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+        <img id="story-img-10" src="https://lh3.googleusercontent.com/aida/ALJJyrAZmfsF8KNBvWYg5RdLgEYa6QSRTu46v7COLVPM6nFN4R4wS5Kg4c9KroTfZM7PkIJEk57xdS-SQIQ17kM5S2nuzLWDDb4tG5r2XntszZcB54UAS8vnb_jUI568ty-jVenAswDnnhZjO-8XSxvbRzBABt5WOU-nkzP1pwIsHGehZC7lqGc7uvucZmblZiy0UQ9HgB7xWfgNPcdAkpj_8GJrAU-EKA3Bw-rgD5r0zc2Yx41k7ytc0nt7iRUO-wLZfg" alt="街道3D实景图" class="w-full h-40 object-cover rounded-lg">
+        <h3 id="story-title-10" class="font-headline text-headline-lg text-light-on-surface">转角独立书店</h3>
+        <p id="story-addr-10" class="font-body text-body-sm text-light-secondary">上海市徐汇区五原路76号</p>
+        <p id="story-desc-10" class="font-body text-body-sm text-light-on-surface-variant">1998 年起就在梧桐树影下营业的街角旧书店，老板习惯在每本二手书的扉页夹一张手写便签。</p>
+      </div>
+    </div>
+
+    <!-- Big Map & Arbitrary Address Search Modal -->
+    <div id="search-modal-10" class="hidden fixed inset-0 z-50 bg-light-surface flex flex-col justify-between">
+      <header class="bg-light-surface-container-lowest px-page-margin pt-4 pb-3 border-b border-light-outline-variant/40 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <button id="close-search-10" type="button" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </button>
+          <input id="input-search-10" type="search" placeholder="搜索任意高德地址，自由跳转…" class="flex-1 px-4 py-2 rounded-full bg-light-surface-container text-light-on-surface text-body-sm border-0 focus:ring-2 focus:ring-light-primary">
+          <button id="go-search-10" type="button" class="px-3 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">跳转</button>
+        </div>
+        <div id="list-search-10" class="flex flex-col gap-1 max-h-44 overflow-y-auto"></div>
+      </header>
+      <div class="flex-1 bg-light-surface-container relative flex items-center justify-center p-4">
+        <div class="text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-display-lg text-light-secondary">location_on</span>
+          <p id="map-pin-text-10" class="font-headline text-headline-md text-light-on-surface">上海市徐汇区五原路76号</p>
+          <span class="font-body text-body-sm text-light-on-surface-variant">点击上方任意结果或输入新地址即可跳转</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const zones = [
+      { title: '社区手冲咖啡窗口', subtitle: '上海市徐汇区永康路68号 · 约120m', img: '../../images/shanghai_wutong_3d_map.svg', desc: '只有一扇木窗的街边咖啡摊，下午三点会有阳光斜照在窗台上。' },
+      { title: '转角独立书店', subtitle: '上海市徐汇区五原路76号 · 约180m', img: '../../images/shanghai_next_3d_map.svg', desc: '1998 年起就在梧桐树影下营业的街角旧书店，老板习惯在扉页夹手写便签。' },
+      { title: '阳光口袋公园', subtitle: '上海市徐汇区襄阳北路88号 · 约260m', img: '../../images/shanghai_wutong_3d_card_map.svg', desc: '香樟树荫下的石凳，适合晒太阳发呆。' },
+      { title: '老厂房文创园', subtitle: '上海市徐汇区安福路193号 · 约340m', img: '../../images/shanghai_nearby_3d_map.svg', desc: '老印刷厂改造的微型展厅与街角步道。' }
+    ];
+
+    let activeIndex = 1;
+    let isPlaying = false;
+    const collectedSet = new Set();
+
+    const zoneEls = document.querySelectorAll('.map-zone');
+    const titleEl = document.getElementById('corner-title');
+    const subtitleEl = document.getElementById('corner-subtitle');
+    const btnListen = document.getElementById('btn-listen-story');
+    const audioLabel = document.getElementById('audio-label');
+    const btnSkip = document.getElementById('btn-skip');
+    const btnCollect = document.getElementById('btn-collect');
+    const collectLabel = document.getElementById('collect-label');
+    const storyModal = document.getElementById('story-modal-10');
+    const searchModal = document.getElementById('search-modal-10');
+    const listSearch = document.getElementById('list-search-10');
+    const inputSearch = document.getElementById('input-search-10');
+
+    function renderZone(idx) {
+      activeIndex = idx;
+      const z = zones[idx];
+      titleEl.textContent = z.title;
+      subtitleEl.textContent = z.subtitle;
+      document.getElementById('story-img-10').src = z.img;
+      document.getElementById('story-title-10').textContent = z.title;
+      document.getElementById('story-addr-10').textContent = z.subtitle;
+      document.getElementById('story-desc-10').textContent = z.desc;
+
+      zoneEls.forEach((el, i) => {
+        const aura = el.querySelector('.zone-aura');
+        const rect = el.querySelector('rect');
+        if (i === idx) {
+          aura.classList.remove('hidden');
+          rect.setAttribute('stroke', '#8BA089');
+          rect.setAttribute('stroke-width', '1');
+        } else {
+          aura.classList.add('hidden');
+          rect.removeAttribute('stroke');
+        }
+      });
+
+      if (collectedSet.has(idx)) {
+        btnCollect.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+        btnCollect.classList.add('bg-light-primary', 'text-light-on-primary');
+        collectLabel.textContent = '已收藏';
+      } else {
+        btnCollect.classList.remove('bg-light-primary', 'text-light-on-primary');
+        btnCollect.classList.add('bg-light-secondary', 'text-light-on-secondary');
+        collectLabel.textContent = '收藏角落';
+      }
+    }
+
+    zoneEls.forEach((el, idx) => el.addEventListener('click', () => renderZone(idx)));
+    btnSkip.addEventListener('click', () => renderZone((activeIndex + 1) % zones.length));
+    btnCollect.addEventListener('click', () => {
+      if (collectedSet.has(activeIndex)) collectedSet.delete(activeIndex);
+      else collectedSet.add(activeIndex);
+      renderZone(activeIndex);
+    });
+    btnListen.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      btnListen.setAttribute('aria-pressed', String(isPlaying));
+      audioLabel.textContent = isPlaying ? '播放中' : '听故事';
+      storyModal.classList.remove('hidden');
+    });
+    document.getElementById('close-story-10').addEventListener('click', () => storyModal.classList.add('hidden'));
+
+    function renderSearch10(q) {
+      const items = zones.filter(z => !q || z.title.includes(q) || z.subtitle.includes(q));
+      listSearch.innerHTML = items.map(z => `
+        <button type="button" data-zidx="${zones.indexOf(z)}" class="pick-10 w-full text-left px-3 py-2 rounded-md hover:bg-light-surface-container flex justify-between items-center">
+          <span class="font-body text-body-sm text-light-on-surface">${z.title} · ${z.subtitle.split(' · ')[0]}</span>
+          <span class="font-mono text-mono-sm text-light-secondary">跳转</span>
+        </button>
+      `).join('');
+      listSearch.querySelectorAll('.pick-10').forEach(b => b.addEventListener('click', () => {
+        renderZone(Number(b.dataset.zidx));
+        searchModal.classList.add('hidden');
+      }));
+    }
+    document.getElementById('btn-compass').addEventListener('click', () => { renderSearch10(''); searchModal.classList.remove('hidden'); });
+    document.getElementById('close-search-10').addEventListener('click', () => searchModal.classList.add('hidden'));
+    inputSearch.addEventListener('input', (e) => renderSearch10(e.target.value.trim()));
+    document.getElementById('go-search-10').addEventListener('click', () => {
+      const q = inputSearch.value.trim();
+      if (q) {
+        titleEl.textContent = q;
+        subtitleEl.textContent = '高德自定义地点 · 已定位';
+        document.getElementById('map-pin-text-10').textContent = q;
+        searchModal.classList.add('hidden');
+      }
+    });
+    document.getElementById('btn-back-10').addEventListener('click', () => { if (window.history.length > 1) window.history.back(); });
+
+    const mapSvg10 = document.querySelector('svg[aria-label="松弛漫游街区地图"]');
+    const bg2d10 = document.getElementById('bg-2d-10');
+    const bgSat10 = document.getElementById('bg-sat-10');
+    let mapZoom10 = 1;
+    let isSat10 = false;
+    function applyMapZoom10() {
+      const t = `scale(${mapZoom10.toFixed(2)})`;
+      if (mapSvg10) {
+        mapSvg10.style.transformOrigin = 'center center';
+        mapSvg10.style.transition = 'transform 220ms ease';
+        mapSvg10.style.transform = t;
+      }
+      if (bg2d10) bg2d10.style.transform = t;
+      if (bgSat10) bgSat10.style.transform = t;
+    }
+    const btnZoomIn10 = document.getElementById('btn-zoom-in-10');
+    const btnZoomOut10 = document.getElementById('btn-zoom-out-10');
+    const btnLayer10 = document.getElementById('btn-layer-10');
+    if (btnZoomIn10) btnZoomIn10.addEventListener('click', () => { mapZoom10 = Math.min(1.36, mapZoom10 + 0.12); applyMapZoom10(); });
+    if (btnZoomOut10) btnZoomOut10.addEventListener('click', () => { mapZoom10 = Math.max(1, mapZoom10 - 0.12); applyMapZoom10(); });
+    if (btnLayer10) btnLayer10.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isSat10 = !isSat10;
+      btnLayer10.setAttribute('aria-pressed', String(isSat10));
+      if (bgSat10) bgSat10.classList.toggle('opacity-0', !isSat10);
+      if (bg2d10) bg2d10.classList.toggle('opacity-0', isSat10);
+      document.getElementById('scale-label-10').textContent = isSat10 ? '100m · 卫星地图' : '100m · 2D地图';
+      btnLayer10.classList.toggle('bg-light-primary', isSat10);
+      btnLayer10.classList.toggle('text-light-on-primary', isSat10);
+      btnLayer10.classList.toggle('bg-light-surface-container-lowest/95', !isSat10);
+      btnLayer10.classList.toggle('text-light-primary', !isSat10);
+    });
+  </script>
+
+<script data-walker-interact="true">
+(function() {
+  const msgs = [
+    '漫游小人已就位：陪你慢走这段路～',
+    '今日步速：轻松散步 · 约 65 步/分',
+    '前方街角有好风景，随时可停下拍照'
+  ];
+  let idx = 0;
+  document.querySelectorAll('.walker-icon-btn, .walker-map-btn').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      el.classList.add('scale-90');
+      setTimeout(() => el.classList.remove('scale-90'), 160);
+      const icon = el.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.classList.add('animate-bounce');
+        setTimeout(() => icon.classList.remove('animate-bounce'), 900);
+      }
+      idx = (idx + 1) % msgs.length;
+      const toast = document.getElementById('stitch-universal-toast');
+      if (toast) {
+        toast.textContent = msgs[idx];
+        toast.classList.remove('opacity-0', '-translate-y-1');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(window.__walkerToastT);
+        window.__walkerToastT = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', '-translate-y-1');
+        }, 1800);
+      } else {
+        let t = document.getElementById('walker-map-toast');
+        if (!t) {
+          t = document.createElement('div');
+          t.id = 'walker-map-toast';
+          t.className = 'fixed top-14 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface text-label-sm font-medium shadow-md transition-all duration-200 whitespace-nowrap';
+          document.body.appendChild(t);
+        }
+        t.textContent = msgs[idx];
+        t.style.opacity = '1';
+        clearTimeout(window.__walkerToastT);
+        window.__walkerToastT = setTimeout(() => { t.style.opacity = '0'; }, 1800);
+      }
+    });
+  });
+})();
+</script>
+
+
+
+  <script src="../../screens.js"></script>
+  <script src="../../screen-nav.js"></script>
+</body></html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漫游完成 — City Walk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-mist': '#B0CFA8',
+        'terracotta-glow': '#D07B51',
+        'light-primary': '#334E30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6646',
+        'light-on-primary-container': '#C2E2BA',
+        'light-secondary': '#924B24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFA274',
+        'light-on-secondary-container': '#783611',
+        'light-tertiary': '#643B4A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7F5262',
+        'light-on-tertiary-container': '#FFCCDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EF',
+        'light-on-background': '#1D1B16',
+        'light-surface': '#FFF9EF',
+        'light-surface-dim': '#DFD9D1',
+        'light-surface-bright': '#FFF9EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F3EDE4',
+        'light-surface-container-high': '#EDE7DE',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1B16',
+        'light-surface-variant': '#DFE4D9',
+        'light-on-surface-variant': '#434840',
+        'light-outline': '#737970',
+        'light-outline-variant': '#C3C8BE',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#B0CFA8',
+        'dark-primary': '#B0CFA8',
+        'dark-on-primary': '#1C361B',
+        'dark-primary-container': '#4A6646',
+        'dark-on-primary-container': '#C2E2BA',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#75340F',
+        'dark-on-secondary-container': '#FB9E71',
+        'dark-tertiary': '#F0B7CA',
+        'dark-on-tertiary': '#4A2433',
+        'dark-tertiary-container': '#7F5262',
+        'dark-on-tertiary-container': '#FFCCDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E7E2D9',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3B3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1D1B16',
+        'dark-surface-container': '#211F1A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#37352F',
+        'dark-on-surface': '#E7E2D9',
+        'dark-surface-variant': '#434840',
+        'dark-on-surface-variant': '#C3C8BE',
+        'dark-outline': '#8D9289',
+        'dark-outline-variant': '#434840',
+        'dark-inverse-surface': '#E7E2D9',
+        'dark-inverse-on-surface': '#32302A',
+        'dark-inverse-primary': '#496545',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Sage Green Header Section -->
+    <header class="bg-sage-mist px-page-margin pt-3 pb-20 text-center flex flex-col items-center gap-gutter-xs">
+      <!-- Mobile Status Bar (9:41) -->
+      <div class="w-full pb-2 flex items-center justify-between text-light-on-surface" aria-hidden="true">
+      <span class="font-mono text-mono-sm font-bold tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface">漫游完成</h1>
+      <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">今天，慢慢走过一座城</p>
+    </header>
+
+    <!-- Main Warm Cream Body with Overlapping Stacked Polaroid Card -->
+    <main class="flex-1 bg-light-surface px-page-margin pb-gutter-lg flex flex-col justify-between gap-gutter-lg">
+
+      <!-- Centerpiece Polaroid-Style Stacked Memory Card -->
+      <section class="-mt-16 relative mx-auto w-full max-w-[320px]">
+        <!-- Stacked Backing Card -->
+        <div class="absolute inset-0 translate-x-2 translate-y-1 rotate-3 rounded-lg bg-light-inverse-surface shadow-md" aria-hidden="true"></div>
+
+        <!-- Main White Polaroid Footprint Card -->
+        <article data-component-id="card-polaroid" data-component-type="card" data-component-variant="elevated" class="relative rounded-lg bg-light-surface-container-lowest p-gutter-md shadow-xl border border-light-outline-variant/40 flex flex-col gap-gutter-md">
+          <header class="text-center">
+            <span class="font-mono text-mono-sm tracking-wider text-light-on-surface" data-design-text-token="mono-sm">CITY WALK 足迹卡</span>
+          </header>
+
+          <!-- Square Realistic 2D / Satellite Map Preview (Every dot & landmark clickable to pop up real photo) -->
+          <div id="btn-open-loop-map" class="w-full aspect-square rounded-sm overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-low relative">
+            <img id="bg-2d-12" src="https://lh3.googleusercontent.com/aida/ALJJyrBRnPgSoc-7X32hoDqpGYUi8ngVNdumETKcxSUwtGO24Cci4oKYXExa2CIamA18OmA1S-nVIqzgvO6fvzfG-oOqEN5fyhMyP_btZaVon-8t9ZJ_smY-NwA-q4XxL1RZySZsZa_XOYGSHmgTLOraka7p57NAqlaFNZ53AQVxiCfyiHr3CnRB7fbCu1kR1GEGaRjEQFBIwNy5ObZqGL5vu8P4uZwSqnqQrNjOuUJSwTbV6pcoR1YbT-_LXQ" alt="本次漫游高德二维轨迹图" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
+            <img id="bg-sat-12" src="https://lh3.googleusercontent.com/aida/ALJJyrBrW1IpplpAssvS0pz_odrjKSJqVMNLFKDl6FGucB4qzNv1kLDI7okI1SRQhbKQbfSkrNz3_1ercToYDWvECup2pmWu02e5FRByGWiOV0uKLr5ra7zMrKtnWxOuGK3SNfDzV034vicj_MSwCW-XfTUCnzA3PSaPi6ZRS5gS3vU4BhWnKYNzL2fZV0DJjGzQyBub5FIEoW_TpoCLoULfh02HZzAWVu7xX2c8zzSHKfCCypSvYU1erY_uoIP9CaB-" alt="本次漫游高德卫星实景轨迹图" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300">
+            <div class="absolute inset-0 bg-light-surface/5 pointer-events-none"></div>
+            <button id="btn-layer-12" type="button" aria-pressed="false" aria-label="切换卫星实景地图" class="absolute right-2 bottom-2 z-20 w-8 h-8 rounded-full bg-light-surface-container-lowest/95 text-light-primary border border-light-outline-variant/60 shadow-md flex items-center justify-center transition-colors duration-200">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">layers</span>
+            </button>
+            <svg viewBox="0 0 240 240" class="relative z-10 w-full h-full" aria-label="本次漫游高德实景轨迹图">
+
+              <!-- Real Shanghai Streets, Residential & Park Labels -->
+              <g font-size="7" font-weight="700" fill="#636960" font-family="PT Sans, sans-serif">
+                <text x="18" y="36" fill="#4A6646">襄阳公园</text>
+                <text x="184" y="162" fill="#4A6646">常熟路绿地</text>
+                <text x="86" y="47" font-size="6.5" fill="#7D7565">五原里弄</text>
+                <text x="172" y="48" font-size="6.5" fill="#7D7565">襄阳小区</text>
+                <text x="84" y="109" font-size="6.5" fill="#7D7565">永康新村</text>
+                <text x="84" y="175" font-size="6.5" fill="#7D7565">建业里居民楼</text>
+                <text x="14" y="116" font-size="6.5" fill="#7D7565">武康大楼</text>
+                <text x="16" y="55">五原路</text>
+                <text x="162" y="121">永康路</text>
+                <text x="16" y="184">武康路</text>
+                <text x="68" y="140" transform="rotate(-87 68 140)">襄阳南路</text>
+                <text x="152" y="102" transform="rotate(86 152 102)">嘉善路</text>
+              </g>
+
+              <!-- Street-Following Dotted Walking Loop -->
+              <path d="M 88 182 L 70 148 L 78 104 L 94 74 L 134 58 L 166 78 L 172 118 L 146 168 L 112 188 L 88 182 Z" fill="none" stroke="#924B24" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- 4 Clickable Spot Circle Pins (Specific Venues: 书店/咖啡店/老洋房/公园) -->
+              <g class="spot-row-12 cursor-pointer" data-spot="0" transform="translate(134, 58)">
+                <circle r="11" fill="#924B24" opacity="0.22"></circle>
+                <circle r="5" fill="#924B24" stroke="#FFFDF7" stroke-width="1.8"></circle>
+                <rect x="-26" y="-19" width="52" height="12" rx="6" fill="#FFFDF7" stroke="#CEC4AE" stroke-width="0.6"></rect>
+                <text x="0" y="-10.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1D1B16">转角独立书店</text>
+              </g>
+
+              <g class="spot-row-12 cursor-pointer" data-spot="1" transform="translate(172, 118)">
+                <circle r="11" fill="#924B24" opacity="0.22"></circle>
+                <circle r="5" fill="#924B24" stroke="#FFFDF7" stroke-width="1.8"></circle>
+                <rect x="-26" y="8" width="52" height="12" rx="6" fill="#924B24"></rect>
+                <text x="0" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#FFFDF7">手冲咖啡窗口</text>
+              </g>
+
+              <g class="spot-row-12 cursor-pointer" data-spot="2" transform="translate(88, 182)">
+                <circle r="11" fill="#334E30" opacity="0.22"></circle>
+                <circle r="5" fill="#334E30" stroke="#FFFDF7" stroke-width="1.8"></circle>
+                <rect x="-28" y="8" width="56" height="12" rx="6" fill="#FFFDF7" stroke="#CEC4AE" stroke-width="0.6"></rect>
+                <text x="0" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1D1B16">武康红砖洋房</text>
+              </g>
+
+              <g class="spot-row-12 cursor-pointer" data-spot="3" transform="translate(78, 104)">
+                <circle r="11" fill="#334E30" opacity="0.22"></circle>
+                <circle r="5" fill="#334E30" stroke="#FFFDF7" stroke-width="1.8"></circle>
+                <rect x="-26" y="-19" width="52" height="12" rx="6" fill="#FFFDF7" stroke="#CEC4AE" stroke-width="0.6"></rect>
+                <text x="0" y="-10.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1D1B16">阳光口袋公园</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 3 Clean Metric Columns Below Map -->
+          <div class="grid grid-cols-3 divide-x divide-light-outline-variant/40 text-center pt-1">
+            <div class="flex flex-col items-center">
+              <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">2.1</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">km</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">75</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">分钟</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">5</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">个角落</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Lower Section: Timeline List (Left) + Tilted Polaroid Snapshots (Right) -->
+      <section class="grid grid-cols-12 items-center gap-gutter-sm pt-gutter-xs">
+        <div class="col-span-7 flex flex-col gap-gutter-sm">
+          <button type="button" data-spot="0" class="spot-row-12 flex items-center gap-gutter-sm text-left">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-secondary shrink-0"></span>
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">五原路76号 · 旧书店</span>
+          </button>
+          <button type="button" data-spot="1" class="spot-row-12 flex items-center gap-gutter-sm text-left">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0"></span>
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">永康路68号 · 手冲咖啡</span>
+          </button>
+        </div>
+
+        <div class="col-span-5 flex items-center justify-end">
+          <div class="relative flex items-center">
+            <figure data-spot="0" class="spot-row-12 cursor-pointer -rotate-6 rounded-sm bg-light-surface-container-lowest p-1 pb-2.5 shadow-md border border-light-outline-variant/40 w-16 z-10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2oJ60ESHDaHUAuBbnqI188Xo1NeVj44rnVkS8PKOmvlw--Zf3lGrlfv-7aFlrAlVRo9_cvLvGFXT00WllHsP4DOyHcBcz_Xb0SACQkeD3VuKjHih5CxasLp-Z0GrCe2DWkoyN-uYn8vkzvXezTb94nWyD8MlNzAOt7VNfJI_Yg44GMDUOLg9UNZOp-hN9SBuGQh7dcPv3PbI-z7DEpTj3KNDaB1REEGCDJJStThkpqecl-HxRfrwiFsA_6lrL4bA" alt="转角独立书店实景留影" class="w-full h-14 object-cover rounded-sm">
+            </figure>
+            <figure data-spot="1" class="spot-row-12 cursor-pointer rotate-6 -ml-3 rounded-sm bg-light-surface-container-lowest p-1 pb-2.5 shadow-md border border-light-outline-variant/40 w-16">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr3Vb9TGrlLb4xLF0TZEeuJHFw20C38tDbCJC7bUAo79JF5WK8IYSv2d-w-c7uFvF5SelvEB9iiNmw68cDM-EMrslIihxGMkstFCGZpMr54V3_Sg59Ozi6wb4nywDMj6JYJxMo6SnX4UJbvIBqdKxFhNdK5NqFfWZuZvmE0APsG3cLLXsD6415EubRCcg0DNtcw_ZHGtvPwl50izGnGozAJdwfHsLq3n5xxeICikN8qQX9Q_JVpXu21FVS" alt="社区手冲咖啡窗口实景留影" class="w-full h-14 object-cover rounded-sm">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Rounded Mood Tags Row -->
+      <section aria-label="本次漫游标签" class="flex items-center justify-center gap-gutter-sm flex-wrap">
+        <button type="button" aria-pressed="true" data-tag="松弛" class="mood-tag-12 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm border border-light-primary cursor-pointer active:scale-95 transition-all" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">eco</span>
+          <span>松弛</span>
+        </button>
+        <button type="button" aria-pressed="false" data-tag="咖啡" class="mood-tag-12 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm border border-light-outline-variant/40 cursor-pointer active:scale-95 transition-all" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">local_cafe</span>
+          <span>咖啡</span>
+        </button>
+        <button type="button" aria-pressed="false" data-tag="小众" class="mood-tag-12 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm border border-light-outline-variant/40 cursor-pointer active:scale-95 transition-all" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-sm text-light-tertiary" aria-hidden="true">auto_awesome</span>
+          <span>小众</span>
+        </button>
+      </section>
+
+      <!-- Bottom Action Bar -->
+      <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="btn-save-card" data-component-id="button-inverse" data-component-type="button" data-component-variant="inverse" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-body text-label-lg tracking-wide">
+          <span id="save-label" data-design-text-token="label-lg">保存纪念卡</span>
+        </button>
+        <button id="btn-share-friend" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center py-2.5 px-gutter-md rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant/70 font-body text-label-lg tracking-wide">
+          <span data-design-text-token="label-lg">分享好友</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Spot Real Photo Window Modal -->
+    <div id="modal-12" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-[340px] rounded-xl bg-light-surface-container-lowest p-gutter-md shadow-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm">高德足迹实景</span>
+          <button id="close-12" type="button" class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+        <img id="img-12" src="https://lh3.googleusercontent.com/aida/ALJJyrAZmfsF8KNBvWYg5RdLgEYa6QSRTu46v7COLVPM6nFN4R4wS5Kg4c9KroTfZM7PkIJEk57xdS-SQIQ17kM5S2nuzLWDDb4tG5r2XntszZcB54UAS8vnb_jUI568ty-jVenAswDnnhZjO-8XSxvbRzBABt5WOU-nkzP1pwIsHGehZC7lqGc7uvucZmblZiy0UQ9HgB7xWfgNPcdAkpj_8GJrAU-EKA3Bw-rgD5r0zc2Yx41k7ytc0nt7iRUO-wLZfg" alt="街道3D实景图" class="w-full h-44 object-cover rounded-lg">
+        <h3 id="title-12" class="font-headline text-headline-lg text-light-on-surface">转角独立书店</h3>
+        <p id="addr-12" class="font-body text-body-sm text-light-secondary">上海市徐汇区五原路76号</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const spots12 = [
+      { title: '转角独立书店', addr: '上海市徐汇区五原路76号 · 2026.12.04 到访', img: '../../images/shanghai_next_3d_map.svg' },
+      { title: '社区手冲咖啡窗口', addr: '上海市徐汇区永康路68号 · 2026.12.04 到访', img: '../../images/shanghai_wutong_3d_map.svg' },
+      { title: '武康路红砖老洋房', addr: '上海市徐汇区武康路210号 · 2026.12.04 到访', img: '../../images/shanghai_nearby_3d_map.svg' },
+      { title: '襄阳北路口袋公园', addr: '上海市静安区襄阳北路88号 · 2026.12.04 到访', img: '../../images/shanghai_wutong_3d_card_map.svg' }
+    ];
+    const modal12 = document.getElementById('modal-12');
+    function openSpot12(i) {
+      const s = spots12[i] || spots12[0];
+      document.getElementById('img-12').src = s.img;
+      document.getElementById('title-12').textContent = s.title;
+      document.getElementById('addr-12').textContent = s.addr;
+      modal12.classList.remove('hidden');
+    }
+    document.querySelectorAll('.spot-row-12').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSpot12(Number(el.dataset.spot));
+      });
+    });
+    document.getElementById('close-12').addEventListener('click', () => modal12.classList.add('hidden'));
+    modal12.addEventListener('click', (e) => { if (e.target === modal12) modal12.classList.add('hidden'); });
+
+    const btnSave = document.getElementById('btn-save-card');
+    const saveLabel = document.getElementById('save-label');
+    let saved = false;
+    btnSave.addEventListener('click', () => {
+      saved = !saved;
+      saveLabel.textContent = saved ? '已保存至相册' : '保存纪念卡';
+    });
+    document.getElementById('btn-share-friend').addEventListener('click', (e) => {
+      e.currentTarget.querySelector('span').textContent = '已生成分享海报';
+    });
+    let isSat12 = false;
+    const btnLayer12 = document.getElementById('btn-layer-12');
+    if (btnLayer12) btnLayer12.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isSat12 = !isSat12;
+      btnLayer12.setAttribute('aria-pressed', String(isSat12));
+      document.getElementById('bg-sat-12').classList.toggle('opacity-0', !isSat12);
+      document.getElementById('bg-2d-12').classList.toggle('opacity-0', isSat12);
+      btnLayer12.classList.toggle('bg-light-primary', isSat12);
+      btnLayer12.classList.toggle('text-light-on-primary', isSat12);
+      btnLayer12.classList.toggle('bg-light-surface-container-lowest/95', !isSat12);
+      btnLayer12.classList.toggle('text-light-primary', !isSat12);
+    });
+
+    function showToast12(msg) {
+      let t = document.getElementById('toast-12');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast-12';
+        t.className = 'fixed top-14 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface text-label-sm font-medium shadow-md transition-opacity duration-200 whitespace-nowrap pointer-events-none';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(window.__toast12T);
+      window.__toast12T = setTimeout(() => { t.style.opacity = '0'; }, 1600);
+    }
+
+    document.querySelectorAll('.mood-tag-12').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const active = btn.getAttribute('aria-pressed') === 'true';
+        const next = !active;
+        btn.setAttribute('aria-pressed', String(next));
+        btn.classList.toggle('bg-light-primary', next);
+        btn.classList.toggle('text-light-on-primary', next);
+        btn.classList.toggle('border-light-primary', next);
+        btn.classList.toggle('bg-light-surface-container', !next);
+        btn.classList.toggle('text-light-on-surface', !next);
+        btn.classList.toggle('border-light-outline-variant/40', !next);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.classList.toggle('opacity-100', next);
+        showToast12((next ? '已标记漫游感受：' : '已取消标记：') + btn.dataset.tag);
+      });
+    });
+  </script>
+
+
+  <script src="../../screens.js"></script>
+  <script src="../../screen-nav.js"></script>
+</body></html>

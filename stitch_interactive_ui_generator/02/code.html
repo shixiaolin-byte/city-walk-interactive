@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漫游偏好引导 — City Walk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-mist': '#B0CFA8',
+        'terracotta-glow': '#D07B51',
+        'light-primary': '#334E30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6646',
+        'light-on-primary-container': '#C2E2BA',
+        'light-secondary': '#924B24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFA274',
+        'light-on-secondary-container': '#783611',
+        'light-tertiary': '#643B4A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7F5262',
+        'light-on-tertiary-container': '#FFCCDC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EF',
+        'light-on-background': '#1D1B16',
+        'light-surface': '#FFF9EF',
+        'light-surface-dim': '#DFD9D1',
+        'light-surface-bright': '#FFF9EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F3EDE4',
+        'light-surface-container-high': '#EDE7DE',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1B16',
+        'light-surface-variant': '#DFE4D9',
+        'light-on-surface-variant': '#434840',
+        'light-outline': '#737970',
+        'light-outline-variant': '#C3C8BE',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#B0CFA8',
+        'dark-primary': '#B0CFA8',
+        'dark-on-primary': '#1C361B',
+        'dark-primary-container': '#4A6646',
+        'dark-on-primary-container': '#C2E2BA',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#75340F',
+        'dark-on-secondary-container': '#FB9E71',
+        'dark-tertiary': '#F0B7CA',
+        'dark-on-tertiary': '#4A2433',
+        'dark-tertiary-container': '#7F5262',
+        'dark-on-tertiary-container': '#FFCCDC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E7E2D9',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3B3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1D1B16',
+        'dark-surface-container': '#211F1A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#37352F',
+        'dark-on-surface': '#E7E2D9',
+        'dark-surface-variant': '#434840',
+        'dark-on-surface-variant': '#C3C8BE',
+        'dark-outline': '#8D9289',
+        'dark-outline-variant': '#434840',
+        'dark-inverse-surface': '#E7E2D9',
+        'dark-inverse-on-surface': '#32302A',
+        'dark-inverse-primary': '#496545',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Status Bar (9:41) -->
+    <div class="px-page-margin pt-3 pb-2 flex items-center justify-between text-light-on-surface" aria-hidden="true">
+      <span class="font-mono text-mono-sm font-bold tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top Step Header with Back & Selected Count -->
+    <header class="px-page-margin pt-gutter-sm pb-gutter-sm flex items-center justify-between">
+      <button id="btn-back-page2" type="button" aria-label="返回" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center border border-light-outline-variant/50">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </button>
+      <div class="text-center">
+        <span class="font-mono text-[11px] text-light-on-surface-variant block" data-design-text-token="mono-sm">STEP 02 / 04</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">精选打卡点位</h1>
+      </div>
+      <span id="selected-pill-02" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary font-body text-label-sm border border-light-outline-variant/40">已选 1</span>
+    </header>
+
+    <!-- Main Selection Body -->
+    <main class="flex-1 px-page-margin pb-gutter-md flex flex-col gap-gutter-md">
+      <p class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">点击下方实景照片卡片，设为你的优先前往点位：</p>
+
+      <!-- 2x2 Real Photo Vibe Grid with Distance Badges & Checkmark -->
+      <section class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <button type="button" data-vibe="0" aria-pressed="true" class="vibe-card relative h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-1.5 flex flex-col gap-gutter-xs text-left transition-colors">
+          <div class="relative w-full h-24 rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy5UVzaKMZsYiI8UAnX-uQWqmSIFWEbACN0ZGt9aGTJeDd-cXyhHQ5AnY1S53pq-Qn_l2t40PFHnArWaRWWZVo9paHFOZi70af-lxMIzH-JgUuy8b8rFTpRuJaP6lzOsf8XKxprPmNxG9tr2HnrRQcuCciu-kzuaJK_yT1OQYuaX5YuwVk1KIY8gTuhFuQo-7iNqpJS4RypgGvtFkYzpOaP_1lyG_ANlOZMaMHUhbNGAQ5IvwbaYa7JIzaRuiD" alt="老街烟火" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-light-inverse-surface/80 text-light-inverse-on-surface font-mono text-[10px]">180m</span>
+            <span class="vibe-check absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center text-[12px]">✓</span>
+          </div>
+          <div class="px-1 pb-1">
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">老街烟火</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">愚园路弄堂与老铺</p>
+          </div>
+        </button>
+
+        <button type="button" data-vibe="1" aria-pressed="false" class="vibe-card relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-1.5 flex flex-col gap-gutter-xs text-left transition-colors hover:bg-light-surface-container-low">
+          <div class="relative w-full h-24 rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3wqXH_IvJ9wnM0nOO42GZOAY-s3DOAOmsYRH8-DGIeev0llUQxTE-Kc6I0fwKPNIkwMzQHMqSzOtFGOeYCnl70EP8XDniMo5L4jMztA2582HhYwlOTrjcydSeHPNyEFcGGamyZZvgMS9uun65Nk500_3BiqrB4z1e3rBKyph6z3rGX0jdq87ioSx7PB95UYkPIjz4U2o-ETtDP2kSFWCiKOmVdWqtxC8oG4KNuzBe3ag4oIszrKYhCy9czf_i" alt="独立咖啡" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-light-inverse-surface/80 text-light-inverse-on-surface font-mono text-[10px]">340m</span>
+            <span class="vibe-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center text-[12px]">✓</span>
+          </div>
+          <div class="px-1 pb-1">
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">独立咖啡</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">永康路窗台小店</p>
+          </div>
+        </button>
+
+        <button type="button" data-vibe="2" aria-pressed="false" class="vibe-card relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-1.5 flex flex-col gap-gutter-xs text-left transition-colors hover:bg-light-surface-container-low">
+          <div class="relative w-full h-24 rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRHuaRlW7dXeO-d79hukLEztTP6Pc3CueHdSR1klz_OgvT9-2Sa-r4PMFKU-rtTv5vlmZIk3zGWzG9cFnpQ0JHfa83TOIi1p-mGSMAGMmDGcnEuzaW3nXKQJdmBXx56rrH4K3NNGJq-AhojJYRW8fvjW8Tg5jrKtK-iY3itTF6C3kSDENbUcHEhVqXx_OAUsdUSzbSjDac5fQethIN1_nTwwP7prS49TQ2JnSgSzcjYyfTMUnpVcX2MubT2D7pRlyc3Q" alt="文艺书店" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-light-inverse-surface/80 text-light-inverse-on-surface font-mono text-[10px]">520m</span>
+            <span class="vibe-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center text-[12px]">✓</span>
+          </div>
+          <div class="px-1 pb-1">
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">文艺书店</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">五原路旧书与展</p>
+          </div>
+        </button>
+
+        <button type="button" data-vibe="3" aria-pressed="false" class="vibe-card relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-1.5 flex flex-col gap-gutter-xs text-left transition-colors hover:bg-light-surface-container-low">
+          <div class="relative w-full h-24 rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ-G73h_9_RgacLZLs3c_sMQDDA1BUEi-TGzcpaPX5w2qphTR1FDdKDgpRRjP54luN5lzvOhoRvGtVdjOPGXOsS4TQFauS7gp3T0ZPmhwBo_Xf_g7EPa7vWIsbnHbdPRO2hTEarzSK-q9SUNaWYXQGxUArxKxCra6J9PBUSn5DSgWjJgjlnGAL7Rfnl7ksbLiNf4hjvbKKWdvQq15yhVn5sT9KUdCnqFtOkiupqrCBUg14nXBpqtXr8bNo7p4" alt="傍晚散步" class="w-full h-full object-cover">
+            <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-light-inverse-surface/80 text-light-inverse-on-surface font-mono text-[10px]">760m</span>
+            <span class="vibe-check hidden absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center text-[12px]">✓</span>
+          </div>
+          <div class="px-1 pb-1">
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">傍晚散步</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">巨鹿路日落微风</p>
+          </div>
+        </button>
+      </section>
+
+      <!-- Current Priority Target Bar -->
+      <section class="rounded-xl bg-sage-mist/60 border border-light-outline-variant/40 px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">flag</span>
+          <div class="min-w-0">
+            <span class="font-body text-[11px] text-light-on-surface-variant block">当前优先目标</span>
+            <span id="target-name-02" class="font-headline text-headline-md text-light-on-surface truncate block">老街烟火</span>
+          </div>
+        </div>
+        <button id="btn-preview-02" type="button" class="shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-sm border border-light-outline-variant/50">先看详情</button>
+      </section>
+    </main>
+
+    <!-- Bottom Minimalist CTA -->
+    <footer class="px-page-margin pb-gutter-lg pt-gutter-xs">
+      <button id="btn-generate-mood" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-3 px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-body text-label-lg tracking-wide hover:opacity-95 active:scale-[0.98]">
+        <span data-design-text-token="label-lg">进入实景地图 · 前往探索</span>
+      </button>
+    </footer>
+
+    <!-- Interactive Post-Click Result Screen (Full-Screen Subpage with Back & All Buttons Clickable) -->
+    <div id="mood-detail-view" class="hidden fixed inset-0 z-50 bg-light-surface flex flex-col justify-between overflow-y-auto">
+      <div class="px-page-margin pt-3 pb-1 flex items-center justify-between text-light-on-surface" aria-hidden="true">
+        <span class="font-mono text-mono-sm font-bold tabular-nums">9:41</span>
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-md">wifi</span>
+          <span class="material-symbols-outlined text-body-md">battery_full</span>
+        </div>
+      </div>
+
+      <header class="px-page-margin pt-gutter-sm pb-gutter-sm flex items-center justify-between">
+        <button id="btn-detail-back" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-sm border border-light-outline-variant/50">
+          <span class="material-symbols-outlined text-body-md">arrow_back</span>
+          <span>返回重选</span>
+        </button>
+        <span class="font-mono text-mono-sm text-light-secondary">STEP 02 / 02</span>
+      </header>
+
+      <div class="flex-1 px-page-margin pb-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h2 id="md-title" class="font-headline text-display-lg-mobile text-light-on-surface">已选：老街烟火</h2>
+          <p id="md-subtitle" class="font-body text-body-md text-light-on-surface-variant">为你匹配愚园路—五原路 2.1km 路线。</p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-light-outline-variant/50 bg-light-surface-container-lowest shadow-sm">
+          <img id="md-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDy5UVzaKMZsYiI8UAnX-uQWqmSIFWEbACN0ZGt9aGTJeDd-cXyhHQ5AnY1S53pq-Qn_l2t40PFHnArWaRWWZVo9paHFOZi70af-lxMIzH-JgUuy8b8rFTpRuJaP6lzOsf8XKxprPmNxG9tr2HnrRQcuCciu-kzuaJK_yT1OQYuaX5YuwVk1KIY8gTuhFuQo-7iNqpJS4RypgGvtFkYzpOaP_1lyG_ANlOZMaMHUhbNGAQ5IvwbaYa7JIzaRuiD" alt="已选路线实景" class="w-full h-40 object-cover">
+          <div class="p-gutter-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span id="md-route-name" class="font-headline text-headline-md text-light-on-surface">愚园路弄堂与老铺线</span>
+              <button id="btn-md-fav" type="button" aria-label="收藏路线" class="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md">bookmark_border</span>
+              </button>
+            </div>
+            <p id="md-addr" class="font-body text-body-sm text-light-secondary">高德坐标：上海市长宁区愚园路1088弄</p>
+            <div id="md-stops" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-page-margin pb-gutter-lg pt-gutter-sm grid grid-cols-2 gap-gutter-sm">
+        <button id="btn-md-back2" type="button" class="py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/70 font-body text-label-lg">返回修改</button>
+        <button id="btn-md-start" type="button" class="py-3 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-body text-label-lg">开始这条路线</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="e132cf4f0a2faa11===../../images/cover_alley_walk_hd.jpg|||034862333b8f2baf===../../images/vibe_cafe_corner_hd.jpg|||e3e7475c4371c8fb===../../images/vibe_bookstore_corner_hd.jpg|||886beabbcfe86f83===../../images/vibe_night_walk_hd.svg">
+    const moodData = [
+      {
+        title: '已选：老街烟火',
+        subtitle: '为你匹配长宁愚园路—五原路 2.1km 路线。',
+        routeName: '愚园路弄堂与老铺线',
+        addr: '高德坐标：上海市长宁区愚园路1088弄',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDy5UVzaKMZsYiI8UAnX-uQWqmSIFWEbACN0ZGt9aGTJeDd-cXyhHQ5AnY1S53pq-Qn_l2t40PFHnArWaRWWZVo9paHFOZi70af-lxMIzH-JgUuy8b8rFTpRuJaP6lzOsf8XKxprPmNxG9tr2HnrRQcuCciu-kzuaJK_yT1OQYuaX5YuwVk1KIY8gTuhFuQo-7iNqpJS4RypgGvtFkYzpOaP_1lyG_ANlOZMaMHUhbNGAQ5IvwbaYa7JIzaRuiD',
+        stops: ['愚园路老弄堂', '转角独立书店', '手冲咖啡窗口']
+      },
+      {
+        title: '已选：独立咖啡',
+        subtitle: '为你匹配徐汇永康路—武康路 1.8km 咖啡线。',
+        routeName: '永康路窗台手冲线',
+        addr: '高德坐标：上海市徐汇区永康路68号',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3wqXH_IvJ9wnM0nOO42GZOAY-s3DOAOmsYRH8-DGIeev0llUQxTE-Kc6I0fwKPNIkwMzQHMqSzOtFGOeYCnl70EP8XDniMo5L4jMztA2582HhYwlOTrjcydSeHPNyEFcGGamyZZvgMS9uun65Nk500_3BiqrB4z1e3rBKyph6z3rGX0jdq87ioSx7PB95UYkPIjz4U2o-ETtDP2kSFWCiKOmVdWqtxC8oG4KNuzBe3ag4oIszrKYhCy9czf_i',
+        stops: ['手冲咖啡窗口', '武康树荫咖啡', '嘉善路面包坊']
+      },
+      {
+        title: '已选：文艺书店',
+        subtitle: '为你匹配徐汇五原路—安福路 2.0km 书店线。',
+        routeName: '五原路旧书与小众展线',
+        addr: '高德坐标：上海市徐汇区五原路76号',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDRHuaRlW7dXeO-d79hukLEztTP6Pc3CueHdSR1klz_OgvT9-2Sa-r4PMFKU-rtTv5vlmZIk3zGWzG9cFnpQ0JHfa83TOIi1p-mGSMAGMmDGcnEuzaW3nXKQJdmBXx56rrH4K3NNGJq-AhojJYRW8fvjW8Tg5jrKtK-iY3itTF6C3kSDENbUcHEhVqXx_OAUsdUSzbSjDac5fQethIN1_nTwwP7prS49TQ2JnSgSzcjYyfTMUnpVcX2MubT2D7pRlyc3Q',
+        stops: ['转角独立书店', '安福路小众展厅', '红砖老洋房']
+      },
+      {
+        title: '已选：傍晚散步',
+        subtitle: '为你匹配静安巨鹿路—富民路 2.4km 夜游线。',
+        routeName: '巨鹿路日落微风线',
+        addr: '高德坐标：上海市静安区巨鹿路758号',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ-G73h_9_RgacLZLs3c_sMQDDA1BUEi-TGzcpaPX5w2qphTR1FDdKDgpRRjP54luN5lzvOhoRvGtVdjOPGXOsS4TQFauS7gp3T0ZPmhwBo_Xf_g7EPa7vWIsbnHbdPRO2hTEarzSK-q9SUNaWYXQGxUArxKxCra6J9PBUSn5DSgWjJgjlnGAL7Rfnl7ksbLiNf4hjvbKKWdvQq15yhVn5sT9KUdCnqFtOkiupqrCBUg14nXBpqtXr8bNo7p4',
+        stops: ['巨鹿路758号', '阳光口袋公园', '富民路梧桐夜灯']
+      }
+    ];
+
+    let activeVibe = 0;
+    const vibeCards = document.querySelectorAll('.vibe-card');
+    const detailView = document.getElementById('mood-detail-view');
+
+    function openVibeDetail(idx) {
+      activeVibe = idx;
+      const d = moodData[idx] || moodData[0];
+      document.getElementById('md-title').textContent = d.title;
+      document.getElementById('md-subtitle').textContent = d.subtitle;
+      document.getElementById('md-route-name').textContent = d.routeName;
+      document.getElementById('md-addr').textContent = d.addr;
+      document.getElementById('md-img').src = d.img;
+      const stopsBox = document.getElementById('md-stops');
+      stopsBox.innerHTML = d.stops.map(s => `<button type="button" class="md-stop-btn px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm border border-light-outline-variant/50">${s}</button>`).join('');
+      stopsBox.querySelectorAll('.md-stop-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById('md-addr').textContent = '已定位站点的实景：' + b.textContent + '（可继续点击其他站点或开始路线）';
+        });
+      });
+      detailView.classList.remove('hidden');
+    }
+
+    const vibeNames = ['老街烟火', '独立咖啡', '文艺书店', '傍晚散步'];
+    const targetNameEl = document.getElementById('target-name-02');
+    const previewBtn = document.getElementById('btn-preview-02');
+    const backBtn02 = document.getElementById('btn-back-02');
+
+    vibeCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.vibe || 0);
+        activeVibe = idx;
+        vibeCards.forEach((c) => {
+          const isMatch = c === card;
+          c.setAttribute('aria-pressed', String(isMatch));
+          c.classList.toggle('border-2', isMatch);
+          c.classList.toggle('border-light-primary', isMatch);
+          c.classList.toggle('border', !isMatch);
+          c.classList.toggle('border-light-outline-variant/50', !isMatch);
+          const chk = c.querySelector('.vibe-check');
+          if (chk) chk.classList.toggle('hidden', !isMatch);
+        });
+        if (targetNameEl) targetNameEl.textContent = vibeNames[idx] || vibeNames[0];
+      });
+    });
+
+    if (previewBtn) previewBtn.addEventListener('click', () => openVibeDetail(activeVibe));
+    if (backBtn02) backBtn02.addEventListener('click', () => { if (window.history.length > 1) window.history.back(); });
+
+    document.getElementById('btn-generate-mood').addEventListener('click', () => openVibeDetail(activeVibe));
+    document.getElementById('btn-detail-back').addEventListener('click', () => detailView.classList.add('hidden'));
+    document.getElementById('btn-md-back2').addEventListener('click', () => detailView.classList.add('hidden'));
+    document.getElementById('btn-md-start').addEventListener('click', (e) => {
+      e.currentTarget.textContent = '已开启漫游导航';
+    });
+  </script>
+
+<!-- Universal Interactive Layer -->
+<script data-universal-interact="true">
+(function() {
+  if (window.__stitchUniversalInteract) return;
+  window.__stitchUniversalInteract = true;
+
+  // Create toast element
+  const toast = document.createElement('div');
+  toast.id = 'stitch-universal-toast';
+  toast.className = 'fixed top-14 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface text-label-sm font-medium shadow-md opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap max-w-[320px] truncate';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0', '-translate-y-1');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', '-translate-y-1');
+    }, 1800);
+  }
+
+  // Create lightweight in-page detail/action modal
+  const modal = document.createElement('div');
+  modal.id = 'stitch-universal-modal';
+  modal.className = 'hidden fixed inset-0 z-[85] bg-light-inverse-surface/35 backdrop-blur-[2px] flex items-end justify-center p-4';
+  modal.innerHTML = `
+    <div class="w-full max-w-[328px] bg-light-surface rounded-2xl border border-light-outline-variant p-4 shadow-xl space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p id="stitch-modal-eyebrow" class="text-[11px] font-medium text-light-primary">城市漫游 · 交互预览</p>
+          <h3 id="stitch-modal-title" class="font-display text-title-md font-semibold text-light-on-surface mt-0.5">详情</h3>
+        </div>
+        <button type="button" id="stitch-modal-close" class="w-8 h-8 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface" aria-label="关闭弹窗">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <p id="stitch-modal-desc" class="text-body-sm text-light-on-surface-variant leading-relaxed"></p>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" id="stitch-modal-confirm" class="flex-1 py-2.5 rounded-xl bg-light-primary text-light-on-primary text-label-md font-semibold">确认</button>
+        <button type="button" id="stitch-modal-back" class="px-4 py-2.5 rounded-xl bg-light-surface-container text-light-on-surface text-label-md font-medium">返回</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const modalEyebrow = document.getElementById('stitch-modal-eyebrow');
+  const modalTitle = document.getElementById('stitch-modal-title');
+  const modalDesc = document.getElementById('stitch-modal-desc');
+  const modalConfirm = document.getElementById('stitch-modal-confirm');
+
+  function openModal(eyebrow, title, desc, confirmText) {
+    modalEyebrow.textContent = eyebrow || '城市漫游 · 交互预览';
+    modalTitle.textContent = title || '已选择';
+    modalDesc.textContent = desc || '已触发页面交互，可继续探索或返回上一页。';
+    modalConfirm.textContent = confirmText || '知道了';
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+  }
+
+  document.getElementById('stitch-modal-close').addEventListener('click', closeModal);
+  document.getElementById('stitch-modal-back').addEventListener('click', () => {
+    closeModal();
+    showToast('已返回当前页面');
+  });
+  modalConfirm.addEventListener('click', () => {
+    const t = modalTitle.textContent;
+    closeModal();
+    showToast('已确认：' + t);
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Wire all interactive elements
+  const clickables = document.querySelectorAll('button, a, [role="button"], article, nav a, nav button');
+  clickables.forEach((el) => {
+    if (el.closest('#stitch-universal-modal')) return;
+    if (!el.classList.contains('cursor-pointer')) {
+      el.classList.add('cursor-pointer');
+    }
+
+    el.addEventListener('click', (e) => {
+      // Prevent broken relative navigation in sandboxed preview
+      if (el.tagName === 'A' && el.getAttribute('href')) {
+        e.preventDefault();
+      }
+
+      const iconEl = el.querySelector('.material-symbols-outlined');
+      const iconName = iconEl ? iconEl.textContent.trim() : '';
+      const aria = (el.getAttribute('aria-label') || '').trim();
+      const rawText = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      const shortLabel = aria || rawText.slice(0, 18) || iconName || '功能按钮';
+
+      // 1. Back / Close icons
+      if (iconName === 'arrow_back' || iconName === 'arrow_back_ios' || iconName === 'close' || aria.includes('返回') || shortLabel === '返回') {
+        showToast('已返回上一页');
+        if (window.history && window.history.length > 1) {
+          try { window.history.back(); } catch (_) {}
+        }
+        return;
+      }
+
+      // 2. Bookmark / Favorite / Star toggle
+      if (['bookmark', 'bookmark_border', 'favorite', 'favorite_border', 'star'].includes(iconName)) {
+        const isActive = el.dataset.saved === 'true';
+        el.dataset.saved = isActive ? 'false' : 'true';
+        if (iconEl) {
+          iconEl.style.fontVariationSettings = isActive ? "'FILL' 0" : "'FILL' 1";
+          iconEl.classList.toggle('text-light-primary', !isActive);
+        }
+        showToast(isActive ? '已取消收藏' : '已加入我的收藏');
+        return;
+      }
+
+      // 3. Play / Pause audio toggle (if not already handled by #btn-play-audio)
+      if ((iconName === 'play_arrow' || iconName === 'pause' || iconName === 'volume_up') && el.id !== 'btn-play-audio') {
+        const playing = el.dataset.playing === 'true';
+        el.dataset.playing = playing ? 'false' : 'true';
+        if (iconEl && (iconName === 'play_arrow' || iconName === 'pause')) {
+          iconEl.textContent = playing ? 'play_arrow' : 'pause';
+        }
+        showToast(playing ? '已暂停语音讲述' : '正在播放地点故事语音…');
+        return;
+      }
+
+      // 4. Share / Export / Download actions
+      if (iconName === 'share' || iconName === 'ios_share' || iconName === 'download' || rawText.includes('分享') || rawText.includes('海报') || rawText.includes('保存')) {
+        openModal('分享与保存', shortLabel, '已生成高清漫游纪念卡片（360×640 手机比例），可保存至相册或分享给同城好友。', '立即保存');
+        return;
+      }
+
+      // 5. Search / Map / Location triggers
+      if (iconName === 'search' || iconName === 'map' || iconName === 'my_location' || iconName === 'explore' || rawText.includes('搜索') || rawText.includes('地图')) {
+        showToast('已打开：' + shortLabel);
+        return;
+      }
+
+      // 6. Filter chips / Mood chips / Tabs inside nav
+      if (el.closest('nav')) {
+        const siblings = el.closest('nav').querySelectorAll('button, a');
+        siblings.forEach((s) => {
+          s.classList.remove('text-light-primary', 'font-semibold');
+          s.classList.add('text-light-on-surface-variant');
+        });
+        el.classList.remove('text-light-on-surface-variant');
+        el.classList.add('text-light-primary', 'font-semibold');
+        showToast('切换至「' + shortLabel + '」');
+        return;
+      }
+
+      // 7. Chips / Vibe cards that already have custom click scripts
+      if (el.classList.contains('mood-chip') || el.classList.contains('vibe-card') || el.id === 'btn-bookmark-route' || el.id === 'btn-play-audio') {
+        showToast('已选择：' + shortLabel);
+        return;
+      }
+
+      // 8. Article / Route cards
+      if (el.tagName === 'ARTICLE' || el.classList.contains('rounded-2xl') || el.classList.contains('rounded-xl')) {
+        const heading = el.querySelector('h2, h3, h4');
+        const title = heading ? heading.textContent.trim() : shortLabel;
+        openModal('漫游路线与地点', title, '上海市徐汇/静安真实街区漫步路线，点击确认即可进入该路线或地点详情。', '进入查看');
+        return;
+      }
+
+      // 9. Generic buttons (CTAs, pills, icons)
+      if (rawText.length > 0) {
+        showToast('已点击：' + shortLabel);
+      } else {
+        showToast('已激活：' + (iconName || '图标操作'));
+      }
+    });
+  });
+
+  // Wire search/text inputs
+  document.querySelectorAll('input[type="text"], input[type="search"], input:not([type])').forEach((inp) => {
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = inp.value.trim() || '五原路 / 永康路';
+        openModal('地址与地点搜索', '搜索：' + val, '已为你匹配高德地图上海真实街区地标：徐汇区五原路76号、永康路68号、武康路210号。', '定位前往');
+      }
+    });
+  });
+})();
+</script>
+
+
+
+  <script src="../../screens.js"></script>
+  <script src="../../screen-nav.js"></script>
+</body></html>
